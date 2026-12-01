@@ -30,9 +30,9 @@ const KEYFRAMES = `
 
 const bgFor = (type: ToastType) =>
   type === "success"
-    ? "var(--color-web)"
+    ? "var(--color-photography)"
     : type === "error"
-      ? "var(--color-motion)"
+      ? "var(--color-editing)"
       : "var(--color-primary)";
 
 /**

@@ -6,7 +6,7 @@ export const Component = () => (
   <>
     <Seo
       title="Cookiebeleid | VIDEJO"
-      description="Het cookiebeleid van VIDEJO — welke cookies we gebruiken en waarom."
+      description="Het cookiebeleid van VIDEJO: welke cookies we gebruiken en waarom."
       canonical="https://videjo.be/cookies"
       pageCss={cookiesCss}
     />
@@ -17,7 +17,7 @@ export const Component = () => (
 
     <div className="page-wrapper">
       <div className="page-header">
-        <p className="label">Juridisch — Privacybeleid</p>
+        <p className="label">Juridisch · Privacybeleid</p>
         <h1>Cookiebeleid</h1>
         <p className="last-updated">Laatst bijgewerkt: mei 2026</p>
       </div>
@@ -121,7 +121,7 @@ export const Component = () => (
           © 2026 VIDEJO. Alle rechten voorbehouden |{" "}
           <SmartLink to="/cookies">Cookiebeleid</SmartLink>
         </span>
-        <span>BTW BE1037894456 — België — GDPR-conform</span>
+        <span>BTW BE1037894456 · België · GDPR-conform</span>
       </div>
     </div>
   </>

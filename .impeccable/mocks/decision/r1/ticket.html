@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800;125,900&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#26225e;--cream:#faf8ce;--yellow:#ffe066;--film:#df653a;--drones:#3974b7;--editing:#912b61;--photo:#3e914d}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1440px;height:900px;overflow:hidden}
+body{background:var(--cream);font-family:Outfit,sans-serif;color:var(--navy);position:relative}
+.wide{font-family:Archivo,sans-serif;font-stretch:125%;font-weight:900;text-transform:uppercase}
+.hero-end{position:absolute;inset:0 0 auto 0;height:40px;background:var(--navy)}
+.tab{position:absolute;left:0;top:40px;height:72px;padding:0 64px 0 75px;background:var(--navy);border-radius:0 0 28px 0;display:flex;align-items:center;color:var(--yellow);font-size:34px}
+/* ticket */
+.ticket{position:absolute;left:170px;top:150px;width:1100px;height:710px;border:6px solid var(--navy);border-radius:28px;background:#fdfbe0}
+.perf{position:absolute;left:740px;top:28px;bottom:28px;border-left:4px dashed rgba(38,34,94,.35)}
+.notch{position:absolute;left:712px;width:60px;height:60px;border-radius:50%;background:var(--cream);border:6px solid var(--navy)}
+.notch.t{top:-33px;clip-path:inset(50% 0 0 0)}
+.notch.b{bottom:-33px;clip-path:inset(0 0 50% 0)}
+.main{position:absolute;left:56px;top:48px;width:630px}
+.kick{display:inline-block;background:var(--navy);color:var(--yellow);font-size:13px;letter-spacing:.08em;padding:8px 14px;border-radius:9px;margin-bottom:18px}
+h2{font-size:38px;line-height:1.02;margin-bottom:28px}
+.lbl{font-family:Archivo;font-stretch:125%;font-weight:800;font-size:12px;letter-spacing:.06em;opacity:.65;text-transform:uppercase;margin-bottom:10px}
+.chips{display:flex;gap:10px;margin-bottom:26px}
+.chip{font-family:Archivo;font-stretch:125%;font-weight:900;font-size:15px;text-transform:uppercase;padding:11px 17px;border-radius:11px;border:3px solid currentColor}
+.c1{color:var(--film)}.c2{color:var(--cream);background:var(--drones);border-color:var(--drones)}.c3{color:var(--editing)}.c4{color:var(--photo)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.field{margin-bottom:22px}
+.input{border-bottom:2px solid rgba(38,34,94,.25);padding:8px 0;font-size:22px;color:rgba(38,34,94,.42)}
+.input.tall{height:70px}
+.send{display:inline-block;background:var(--yellow);color:var(--navy);font-size:16px;padding:18px 34px;border-radius:11px;border:3px solid var(--navy)}
+/* stub */
+.stub{position:absolute;left:784px;top:44px;width:270px}
+.photo{width:270px;height:230px;border-radius:18px;background:linear-gradient(160deg,#4a3d6e,#1b1630);display:grid;place-items:center;text-align:center;color:rgba(250,248,206,.6);font-size:22px;font-weight:600;margin-bottom:24px}
+.line{font-size:22px;font-weight:700;margin-bottom:8px}
+.line small{display:block;font-family:Archivo;font-stretch:125%;font-weight:800;font-size:11px;letter-spacing:.08em;opacity:.55;text-transform:uppercase;margin-bottom:2px}
+.soc{display:flex;gap:10px;margin-top:18px}
+.soc i{width:46px;height:46px;border-radius:50%;border:2px solid rgba(38,34,94,.25)}
+.no{position:absolute;right:28px;bottom:30px;font-size:22px;opacity:.35}
+</style></head><body>
+<div class="hero-end"></div>
+<div class="tab wide">Contact</div>
+
+<div class="ticket">
+  <div class="perf"></div>
+  <div class="notch t"></div><div class="notch b"></div>
+  <div class="main">
+    <span class="kick wide">Jouw project</span>
+    <h2 class="wide">Laten we jouw visie een realiteit maken.</h2>
+    <div class="lbl">Waarvoor?</div>
+    <div class="chips"><span class="chip c1">Film</span><span class="chip c2">Drones</span><span class="chip c3">Editing</span><span class="chip c4">Photo</span></div>
+    <div class="row">
+      <div class="field"><div class="lbl">Naam</div><div class="input">Je naam</div></div>
+      <div class="field"><div class="lbl">Bedrijf</div><div class="input">Optioneel</div></div>
+    </div>
+    <div class="field"><div class="lbl">E-mail</div><div class="input">jij@voorbeeld.be</div></div>
+    <div class="field"><div class="lbl">Project</div><div class="input tall">Vertel kort waar we je mee kunnen helpen…</div></div>
+    <span class="send wide">Verstuur bericht</span>
+  </div>
+  <div class="stub">
+    <div class="photo">On-set foto<br>Joren &amp; Alexandre</div>
+    <div class="line"><small>Mail</small>info@videjo.be</div>
+    <div class="line"><small>Bel</small>+32 494 27 62 76</div>
+    <div class="line">+32 475 83 13 51</div>
+    <div class="soc"><i></i><i></i><i></i></div>
+  </div>
+  <span class="no wide">Nº 001</span>
+</div>
+</body></html>

@@ -17,7 +17,7 @@ export const Component = () => (
 
     <div className="page-wrapper">
       <div className="page-header">
-        <p className="label">Juridisch — Gegevensbescherming</p>
+        <p className="label">Juridisch · Gegevensbescherming</p>
         <h1>Privacybeleid</h1>
         <p className="last-updated">Laatst bijgewerkt: mei 2026</p>
       </div>
@@ -29,7 +29,7 @@ export const Component = () => (
       </div>
 
       <div className="section">
-        <h2>01 — Verantwoordelijke voor de verwerking</h2>
+        <h2>01. Verantwoordelijke voor de verwerking</h2>
         <p>
           <strong>VIDEJO</strong>
           <br />
@@ -44,7 +44,7 @@ export const Component = () => (
       </div>
 
       <div className="section">
-        <h2>02 — Welke gegevens verzamelen wij?</h2>
+        <h2>02. Welke gegevens verzamelen wij?</h2>
         <p>
           Wij verzamelen enkel de gegevens die u zelf actief aan ons meedeelt via
           het contactformulier op onze website:
@@ -87,7 +87,7 @@ export const Component = () => (
       </div>
 
       <div className="section">
-        <h2>03 — Waarvoor gebruiken wij uw gegevens?</h2>
+        <h2>03. Waarvoor gebruiken wij uw gegevens?</h2>
         <p>Uw gegevens worden uitsluitend gebruikt om:</p>
         <ul>
           <li>Te reageren op uw contactaanvraag of projectvraag</li>
@@ -101,7 +101,7 @@ export const Component = () => (
       </div>
 
       <div className="section">
-        <h2>04 — Rechtsgrond voor verwerking</h2>
+        <h2>04. Rechtsgrond voor verwerking</h2>
         <p>
           De verwerking van uw persoonsgegevens is gebaseerd op{" "}
           <strong>uw toestemming</strong> (art. 6.1.a GDPR) die u geeft door het
@@ -112,7 +112,7 @@ export const Component = () => (
       </div>
 
       <div className="section">
-        <h2>05 — Hoe lang bewaren wij uw gegevens?</h2>
+        <h2>05. Hoe lang bewaren wij uw gegevens?</h2>
         <p>Wij bewaren uw gegevens niet langer dan noodzakelijk:</p>
         <ul>
           <li>
@@ -128,7 +128,7 @@ export const Component = () => (
       </div>
 
       <div className="section">
-        <h2>06 — Delen wij uw gegevens?</h2>
+        <h2>06. Delen wij uw gegevens?</h2>
         <p>
           Uw gegevens worden enkel doorgegeven aan <strong>EmailJS</strong>, de
           technische dienst die het versturen van uw bericht via ons
@@ -143,14 +143,14 @@ export const Component = () => (
       </div>
 
       <div className="section">
-        <h2>07 — Uw rechten</h2>
+        <h2>07. Uw rechten</h2>
         <p>Onder de GDPR heeft u de volgende rechten:</p>
         <ul>
-          <li><strong>Recht op inzage</strong> — u kunt opvragen welke gegevens wij van u bewaren</li>
-          <li><strong>Recht op correctie</strong> — u kunt onjuiste gegevens laten verbeteren</li>
-          <li><strong>Recht op verwijdering</strong> — u kunt vragen uw gegevens te verwijderen</li>
-          <li><strong>Recht op bezwaar</strong> — u kunt bezwaar maken tegen de verwerking</li>
-          <li><strong>Recht op overdraagbaarheid</strong> — u kunt uw gegevens opvragen in een leesbaar formaat</li>
+          <li><strong>Recht op inzage</strong>: u kunt opvragen welke gegevens wij van u bewaren</li>
+          <li><strong>Recht op correctie</strong>: u kunt onjuiste gegevens laten verbeteren</li>
+          <li><strong>Recht op verwijdering</strong>: u kunt vragen uw gegevens te verwijderen</li>
+          <li><strong>Recht op bezwaar</strong>: u kunt bezwaar maken tegen de verwerking</li>
+          <li><strong>Recht op overdraagbaarheid</strong>: u kunt uw gegevens opvragen in een leesbaar formaat</li>
         </ul>
         <p>
           Voor elk van deze rechten kunt u contact opnemen via{" "}
@@ -160,7 +160,7 @@ export const Component = () => (
       </div>
 
       <div className="section">
-        <h2>08 — Klacht indienen</h2>
+        <h2>08. Klacht indienen</h2>
         <p>
           Bent u niet tevreden over hoe wij met uw gegevens omgaan? U heeft het
           recht een klacht in te dienen bij de Belgische
@@ -178,7 +178,7 @@ export const Component = () => (
       </div>
 
       <div className="section">
-        <h2>09 — Wijzigingen</h2>
+        <h2>09. Wijzigingen</h2>
         <p>
           VIDEJO behoudt zich het recht voor dit privacybeleid te wijzigen. De
           meest recente versie is steeds beschikbaar op deze pagina. Bij
@@ -189,7 +189,7 @@ export const Component = () => (
 
       <div className="footer-note">
         <span>© 2026 VIDEJO. Alle rechten voorbehouden.</span>
-        <span>BTW BE1037894456 — België — GDPR-conform</span>
+        <span>BTW BE1037894456 · België · GDPR-conform</span>
       </div>
     </div>
   </>

@@ -1,4 +1,13 @@
 import { Head } from "vite-react-ssg";
+import { OG_IMAGE } from "../lib/seo";
+
+/**
+ * Standaard robots-regel. `max-image-preview:large` laat Google grote
+ * beeldvoorbeelden tonen (Google Images, Discover); zonder die regel mag het
+ * enkel een kleine thumbnail gebruiken. Snippet- en videovoorbeelden: onbeperkt.
+ */
+const DEFAULT_ROBOTS =
+  "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1";
 
 export interface SeoProps {
   title: string;
@@ -12,10 +21,18 @@ export interface SeoProps {
     description?: string;
     type?: string;
     url?: string;
+    /** Absolute URL; standaard de VIDEJO-deelafbeelding (1200×630). */
     image?: string;
+    imageWidth?: number;
+    imageHeight?: number;
+    imageAlt?: string;
     locale?: string;
   };
-  jsonLd?: Record<string, unknown>;
+  /**
+   * Structured data. Eén object, of meerdere nodes die samen in één
+   * `@graph` belanden (zo kunnen ze via `@id` naar elkaar verwijzen).
+   */
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
   /**
    * Pagina-specifieke CSS als string (geïmporteerd met `?inline`). Wordt per
    * route in de <head> geïnjecteerd en bij navigatie weg weer verwijderd, zodat
@@ -31,11 +48,20 @@ export default function Seo({
   keywords,
   author,
   canonical,
-  robots = "index, follow",
+  robots = DEFAULT_ROBOTS,
   og,
   jsonLd,
   pageCss,
 }: SeoProps) {
+  // Zonder eigen beeld valt elke pagina terug op de VIDEJO-deelafbeelding, met
+  // haar échte afmetingen (de oude 1200×630-claim klopte niet voor dat bestand).
+  const ogImage = og?.image ?? (og ? OG_IMAGE.url : undefined);
+  const ogImageW = og?.image ? og.imageWidth : OG_IMAGE.width;
+  const ogImageH = og?.image ? og.imageHeight : OG_IMAGE.height;
+  const ld = Array.isArray(jsonLd)
+    ? { "@context": "https://schema.org", "@graph": jsonLd }
+    : jsonLd && { "@context": "https://schema.org", ...jsonLd };
+
   const head = (
     <Head>
       <title>{title}</title>
@@ -50,11 +76,30 @@ export default function Seo({
       )}
       {og?.type && <meta property="og:type" content={og.type} />}
       {og?.url && <meta property="og:url" content={og.url} />}
-      {og?.image && <meta property="og:image" content={og.image} />}
-      {og?.locale && <meta property="og:locale" content={og.locale} />}
-      {jsonLd && (
-        <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
+      {ogImage && <meta property="og:image" content={ogImage} />}
+      {ogImage && ogImageW && (
+        <meta property="og:image:width" content={String(ogImageW)} />
       )}
+      {ogImage && ogImageH && (
+        <meta property="og:image:height" content={String(ogImageH)} />
+      )}
+      {ogImage && (
+        <meta property="og:image:alt" content={og?.imageAlt ?? og?.title ?? title} />
+      )}
+      {og?.locale && <meta property="og:locale" content={og.locale} />}
+      <meta property="og:site_name" content="VIDEJO" />
+      {/* Zonder deze twee valt een gedeelde link op X/Twitter terug op een
+          kale tekstkaart, ook al staan de og:-tags er wel. */}
+      <meta
+        name="twitter:card"
+        content={ogImage ? "summary_large_image" : "summary"}
+      />
+      {og?.title && <meta name="twitter:title" content={og.title} />}
+      {og?.description && (
+        <meta name="twitter:description" content={og.description} />
+      )}
+      {ogImage && <meta name="twitter:image" content={ogImage} />}
+      {ld && <script type="application/ld+json">{JSON.stringify(ld)}</script>}
     </Head>
   );
 

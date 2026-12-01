@@ -1,6 +1,8 @@
-/* Interactieve expertise-filter (FILM/DRONES/MOTION/PHOTO). De actieve categorie
-   zet --accent (via data-active); die kleur stuurt de titels, de tekstbox en de
-   tags. De navy media-blokken en de kaartrand blijven primary. */
+/* Interactieve expertise-filter (FILM/DRONES/MOTION/PHOTO).
+   De accentkleur (`--accent`) komt van de pagina-wrapper (.exp-page in
+   css/expertise.css), zodat de kaart, de werkwijze-rail en de kleurenband
+   allemaal dezelfde discipline-kleur dragen. De fallback hieronder houdt de
+   component zelfstandig bruikbaar. */
 .exp-filter {
   --accent: var(--color-film);
   max-width: 1280px;
@@ -14,8 +16,8 @@
 .exp-filter[data-active="drones"] {
   --accent: var(--color-drones);
 }
-.exp-filter[data-active="motion"] {
-  --accent: var(--color-motion);
+.exp-filter[data-active="editing"] {
+  --accent: var(--color-editing);
 }
 .exp-filter[data-active="photo"] {
   --accent: var(--color-photography);
@@ -23,12 +25,13 @@
 
 /* ----- Filterbar ----- */
 .exp-filter-bar {
+  --bar-pad: clamp(5px, 0.5vw, 9px);
   position: relative;
   display: flex;
   gap: clamp(4px, 0.5vw, 8px);
-  padding: clamp(5px, 0.5vw, 9px);
+  padding: var(--bar-pad);
   background: var(--color-primary);
-  border-radius: 9999px;
+  border-radius: calc(var(--radius) + var(--bar-pad));
   margin-bottom: clamp(1.25rem, 2.5vw, 2.25rem);
 }
 
@@ -38,7 +41,7 @@
   left: 0;
   z-index: 0;
   background: var(--color-cream);
-  border-radius: 9999px;
+  border-radius: var(--radius);
 }
 
 .exp-filter-pill.is-animated {
@@ -60,7 +63,7 @@
   text-transform: uppercase;
   letter-spacing: 0.04em;
   padding: clamp(0.55rem, 1vw, 1rem);
-  border-radius: 9999px;
+  border-radius: var(--radius);
   cursor: pointer;
   transition: color 0.3s var(--ease-out);
 }
@@ -69,72 +72,130 @@
   color: var(--accent);
 }
 
-/* ----- Kaart ----- */
+/* ==========================================================================
+   KAART
+   Opbouw: kop (index + disciplinenaam) → twee kolommen (tekst | beeld & tags)
+   → voet (accentbox met de uitnodiging + knop). Elk blok beantwoordt één
+   vraag: wat is het, wat krijg ik, waarvoor, en wat nu.
+   ========================================================================== */
 .exp-card {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: clamp(1rem, 2vw, 2rem);
   background: var(--color-cream);
   border: clamp(8px, 1vw, 14px) solid var(--color-primary);
   border-radius: clamp(20px, 2.4vw, 36px);
   padding: clamp(1.25rem, 2.6vw, 2.75rem);
 }
 
-.exp-card-cell {
+/* ----- Kop ----- */
+.exp-card-title {
+  margin: 0 0 clamp(1.25rem, 2.4vw, 2rem);
+  font-family: var(--font-display);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  font-size: clamp(2.4rem, 6vw, 4.5rem);
+  line-height: 0.9;
+  color: var(--accent);
+  transition: color 0.4s var(--ease-out);
+}
+
+/* ----- Twee kolommen ----- */
+.exp-card-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(1.5rem, 3vw, 3rem);
+  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.exp-card-col {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.exp-card-lead {
+  margin: 0 0 clamp(1.5rem, 2.6vw, 2.25rem);
+  color: var(--color-primary);
+  font-weight: 700;
+  font-size: clamp(1rem, 1.45vw, 1.3rem);
+  line-height: 1.4;
+}
+
+.exp-card-subtitle {
+  margin: 0 0 clamp(0.7rem, 1.3vw, 1rem);
+  font-family: var(--font-display);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.74rem;
+  color: rgba(38, 34, 94, 0.55);
+}
+
+/* Opleveringen: een lijst, want dit zijn concrete dingen die je krijgt.
+   Het accentstreepje links bindt ze aan de gekozen discipline. */
+.exp-card-deliverables {
+  margin: 0;
+  padding: 0;
+  list-style: none;
   display: flex;
   flex-direction: column;
 }
 
-/* Intro: titel + beschrijvende paragraaf + accent-tekstbox */
-.exp-card-title {
-  margin: 0 0 clamp(0.75rem, 1.6vw, 1.25rem);
-  font-family: var(--font-display);
-  font-weight: 900;
-  text-transform: uppercase;
-  letter-spacing: 0.01em;
-  font-size: clamp(1.8rem, 3.4vw, 3rem);
-  line-height: 0.95;
-  color: var(--accent);
-  transition: color 0.3s var(--ease-out);
-}
-
-.exp-card-lead {
-  margin: 0 0 clamp(1rem, 1.8vw, 1.6rem);
+.exp-card-deliverables li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.85rem;
+  padding: clamp(0.6rem, 1.1vw, 0.85rem) 0;
+  border-top: 1px solid rgba(38, 34, 94, 0.14);
   color: var(--color-primary);
-  font-weight: 700;
-  font-size: clamp(1rem, 1.4vw, 1.25rem);
-  line-height: 1.35;
+  font-weight: 600;
+  font-size: clamp(0.98rem, 1.3vw, 1.15rem);
+  line-height: 1.3;
 }
 
-.exp-card-desc {
-  margin: 0;
+.exp-card-deliverables li:last-child {
+  border-bottom: 1px solid rgba(38, 34, 94, 0.14);
+}
+
+.exp-card-deliverables li::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 14px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--accent);
+  transform: translateY(-0.3em);
+  transition: background-color 0.4s var(--ease-out);
+}
+
+/* ----- Beeldvlak ----- */
+/* Groot accentveld met het VIDEJO-merk: dezelfde taal als de tegels op de
+   homepage. Dit is de plek voor echte showreel-beelden zodra die er zijn. */
+.exp-card-visual {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 4 / 3;
+  border-radius: clamp(14px, 1.6vw, 22px);
   background: var(--accent);
   color: var(--color-cream);
-  border-radius: clamp(12px, 1.4vw, 20px);
-  padding: clamp(1rem, 1.8vw, 1.75rem);
-  font-weight: 700;
-  font-size: clamp(1rem, 1.5vw, 1.35rem);
-  line-height: 1.25;
-  transition: background-color 0.3s var(--ease-out);
+  margin-bottom: clamp(1.5rem, 2.6vw, 2.25rem);
+  overflow: hidden;
+  transition: background-color 0.4s var(--ease-out);
 }
 
-/* "Wat we ..." + tags */
-.exp-card-subtitle {
-  margin: 0 0 clamp(0.75rem, 1.6vw, 1.25rem);
-  font-family: var(--font-display);
-  font-weight: 900;
-  text-transform: uppercase;
-  letter-spacing: 0.01em;
-  font-size: clamp(1.4rem, 2.8vw, 2.6rem);
-  line-height: 0.95;
-  color: var(--accent);
-  transition: color 0.3s var(--ease-out);
+.exp-card-visual svg {
+  width: clamp(84px, 28%, 150px);
+  height: auto;
 }
 
+/* ----- Onderwerpen (tags) ----- */
+/* Gevulde accentblokken in een 2×2 raster, met de lage hoekstraal van het
+   design-systeem (--radius) i.p.v. de pill-vorm. */
 .exp-card-tags {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: clamp(0.6rem, 1.2vw, 1rem);
+  gap: clamp(0.5rem, 0.9vw, 0.75rem);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -147,16 +208,115 @@
   text-align: center;
   background: var(--accent);
   color: var(--color-cream);
-  border-radius: clamp(8px, 1vw, 14px);
-  padding: clamp(0.7rem, 1.4vw, 1.15rem);
+  border-radius: var(--radius);
+  padding: clamp(0.7rem, 1.3vw, 1rem) 0.6rem;
   font-weight: 700;
-  font-size: clamp(0.9rem, 1.3vw, 1.2rem);
-  transition: background-color 0.3s var(--ease-out);
+  /* Min. 1.18rem: cream-op-accent haalt 3.2:1, wat pas volstaat vanaf
+     18.66px vet ("grote tekst"). */
+  font-size: clamp(1.18rem, 1.3vw, 1.25rem);
+  line-height: 1.15;
+  transition: background-color 0.4s var(--ease-out);
+}
+
+/* ----- Voet ----- */
+.exp-card-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(1rem, 2vw, 2rem);
+  background: var(--accent);
+  color: var(--color-cream);
+  border-radius: clamp(12px, 1.4vw, 20px);
+  padding: clamp(1rem, 1.8vw, 1.75rem);
+  transition: background-color 0.4s var(--ease-out);
+}
+
+.exp-card-desc {
+  margin: 0;
+  flex: 1 1 24ch;
+  font-weight: 700;
+  /* Min. 1.18rem: cream-op-accent haalt 3.2:1, wat pas volstaat vanaf
+     18.66px vet ("grote tekst"). */
+  font-size: clamp(1.18rem, 1.4vw, 1.35rem);
+  line-height: 1.3;
+}
+
+/* Padding en randdikte in em, zodat ze meeschalen met de knopgrootte;
+   max(2px, …) houdt de rand zichtbaar op de kleinste maat. */
+.exp-card-cta {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  background: var(--color-cream);
+  color: var(--color-primary);
+  border: max(2px, 0.16em) solid var(--color-primary);
+  border-radius: var(--radius);
+  padding: 0.62em 1.45em;
+  font-family: var(--font-display);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: clamp(0.88rem, 1.1vw, 1rem);
+  white-space: nowrap;
+  transition:
+    background-color 0.3s var(--ease-out),
+    color 0.3s var(--ease-out),
+    transform 0.12s var(--ease-out);
+}
+
+.exp-card-cta:hover {
+  background: var(--color-primary);
+  color: var(--color-accent-light);
+}
+
+.exp-card-cta:active {
+  transform: scale(0.97);
+}
+
+/* ----- Wissel-animatie -----
+   Bij het kiezen van een andere discipline komt de inhoud van boven naar
+   beneden opnieuw binnen. Eén korte, geordende beweging i.p.v. een harde
+   sprong; `--i` bepaalt de volgorde. */
+.exp-card [data-stagger] {
+  animation: exp-card-in 0.45s var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 60ms);
+}
+
+@keyframes exp-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* Mobiel: kaart in één kolom */
-@media (max-width: 768px) {
-  .exp-card {
+@media (max-width: 860px) {
+  .exp-card-main {
+    grid-template-columns: 1fr;
+  }
+
+  /* Beeld eerst: het geeft de discipline meteen een gezicht. */
+  .exp-card-col:last-child {
+    order: -1;
+  }
+
+  .exp-card-visual {
+    aspect-ratio: 16 / 9;
+  }
+
+  .exp-card-foot {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 420px) {
+  .exp-card-tags {
     grid-template-columns: 1fr;
   }
 }

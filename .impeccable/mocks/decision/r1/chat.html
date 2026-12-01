@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800;125,900&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#26225e;--cream:#faf8ce;--yellow:#ffe066;--film:#df653a;--drones:#3974b7;--editing:#912b61;--photo:#3e914d}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1440px;height:900px;overflow:hidden}
+body{background:var(--cream);font-family:Outfit,sans-serif;color:var(--navy);position:relative}
+.wide{font-family:Archivo,sans-serif;font-stretch:125%;font-weight:900;text-transform:uppercase}
+.hero-end{position:absolute;inset:0 0 auto 0;height:40px;background:var(--navy)}
+.tab{position:absolute;left:0;top:40px;height:72px;padding:0 64px 0 75px;background:var(--navy);border-radius:0 0 28px 0;display:flex;align-items:center;color:var(--yellow);font-size:34px}
+.thread{position:absolute;left:390px;top:150px;width:660px;display:flex;flex-direction:column;gap:14px}
+.them{display:flex;gap:12px;align-items:flex-end;max-width:540px}
+.av{flex:0 0 auto;display:flex}
+.av i{width:40px;height:40px;border-radius:50%;background:#6b5f9a;border:3px solid var(--cream)}
+.av i+i{margin-left:-14px;background:#8a7cb8}
+.b{background:var(--navy);color:var(--cream);font-size:22px;font-weight:600;padding:14px 20px;border-radius:22px 22px 22px 6px}
+.b.media{padding:8px;border-radius:22px 22px 22px 6px}
+.vid{width:400px;height:225px;border-radius:16px;background:linear-gradient(160deg,#4a3d6e,#1b1630);position:relative;display:grid;place-items:center;color:rgba(250,248,206,.6);font-size:22px;font-weight:600}
+.play{position:absolute;left:20px;bottom:18px;width:46px;height:46px;border-radius:50%;background:var(--yellow)}
+.vcap{position:absolute;left:78px;bottom:28px;color:var(--cream);font-size:22px;font-weight:700}
+.you{align-self:flex-end;max-width:520px}
+.ans{background:#fffde8;border:3px solid var(--navy);border-radius:22px 22px 6px 22px;padding:12px 16px}
+.ans .ph{font-size:22px;color:rgba(38,34,94,.42)}
+.ans.two{display:grid;grid-template-columns:1fr 1fr;gap:18px;width:520px}
+.ans.two div{border-bottom:2px solid rgba(38,34,94,.2);padding-bottom:4px}
+.chips{display:flex;gap:10px}
+.chip{font-family:Archivo;font-stretch:125%;font-weight:900;font-size:15px;text-transform:uppercase;padding:11px 16px;border-radius:11px;border:3px solid currentColor;background:#fffde8}
+.c1{color:var(--cream);background:var(--film);border-color:var(--film)}.c2{color:var(--drones)}.c3{color:var(--editing)}.c4{color:var(--photo)}
+.names{font-family:Archivo;font-stretch:125%;font-weight:800;font-size:12px;letter-spacing:.08em;opacity:.55;margin:0 0 -6px 52px;text-transform:uppercase}
+</style></head><body>
+<div class="hero-end"></div>
+<div class="tab wide">Contact</div>
+
+<div class="thread">
+  <div class="names">Joren &amp; Alexandre</div>
+  <div class="them"><span class="av"><i></i><i></i></span>
+    <div class="b media"><div class="vid">On-set video<span class="play"></span><span class="vcap">Hoi, wij zijn Joren &amp; Alexandre</span></div></div>
+  </div>
+  <div class="them"><span class="av" style="visibility:hidden"><i></i><i></i></span><div class="b">Waarmee kunnen we helpen?</div></div>
+  <div class="you"><div class="chips"><span class="chip c1">Film</span><span class="chip c2">Drones</span><span class="chip c3">Editing</span><span class="chip c4">Photo</span></div></div>
+  <div class="them"><span class="av" style="visibility:hidden"><i></i><i></i></span><div class="b">Hoe heet je, en voor welk bedrijf?</div></div>
+  <div class="you"><div class="ans two"><div class="ph">Je naam</div><div class="ph">Bedrijf (optioneel)</div></div></div>
+  <div class="them"><span class="av" style="visibility:hidden"><i></i><i></i></span><div class="b">Waar mogen we antwoorden?</div></div>
+  <div class="you"><div class="ans" style="width:420px"><div class="ph">jij@voorbeeld.be</div></div></div>
+  <div class="them"><span class="av" style="visibility:hidden"><i></i><i></i></span><div class="b">Vertel eens over je project.</div></div>
+</div>
+</body></html>

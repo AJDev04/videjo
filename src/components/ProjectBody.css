@@ -55,6 +55,8 @@
 /* Media-venster: één slide tegelijk zichtbaar; de track schuift horizontaal. */
 .pb-viewport {
   overflow: hidden;
+  /* clip: ook scripts/focus kunnen de carousel niet zijwaarts verschuiven. */
+  overflow: clip;
   border-radius: clamp(18px, 2vw, 28px);
 }
 
@@ -69,6 +71,12 @@
   background: var(--color-primary);
   display: grid;
   place-items: center;
+}
+
+/* De VIDEJO-player vult de slide volledig. */
+.pb-slide > .vp {
+  align-self: stretch;
+  justify-self: stretch;
 }
 
 /* Video-embeds vullen de slide volledig (16:9). */

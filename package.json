@@ -12,12 +12,14 @@
   "dependencies": {
     "@emailjs/browser": "^4.4.1",
     "@use-gesture/react": "^10.3.1",
+    "hls.js": "^1.6.19",
     "lenis": "^1.1.18",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-router-dom": "^6.30.4"
   },
   "devDependencies": {
+    "@types/node": "^22.20.7",
     "@types/react": "^18.3.12",
     "@types/react-dom": "^18.3.1",
     "@vitejs/plugin-react": "^4.3.4",

@@ -3,12 +3,28 @@ import { useEffect } from "react";
 /**
  * Scroll-onthul-animaties via IntersectionObserver — port van het
  * "Scroll Animations" blok uit legacy/js/scripts.js. Voegt .visible toe aan
- * .fade-up elementen en behoudt de legacy fade-in / stagger-grids.
+ * .fade-up / .fade-in elementen (klassen staan in master.css).
+ *
+ * De tweede lijst kent .fade-in automatisch toe aan blokken die zelf geen klasse
+ * dragen. Die lijst verwees nog naar de legacy-markup (.portfolio-item,
+ * .service-card, .over-content, .section-header, .contact-form-wrapper); geen
+ * daarvan bestaat nog, dus de auto-onthul deed in de praktijk niets meer. Hij
+ * wijst nu naar de blokken die er wél zijn.
  *
  * Geef de huidige pathname mee zodat het na elke route-wissel opnieuw scant.
  */
+
+/** Blokken die de onthul-animatie krijgen zonder er zelf een klasse voor te hebben. */
+const AUTO_REVEAL = [".founder", ".contact-info", ".contact-form"].join(", ");
+
 export function useScrollReveal(key: unknown) {
   useEffect(() => {
+    // Wie "verminder beweging" aan heeft staan, krijgt de inhoud meteen te zien
+    // in plaats van een animatie die toch is uitgeschakeld.
+    const reduced = window.matchMedia?.(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -21,25 +37,19 @@ export function useScrollReveal(key: unknown) {
       { root: null, rootMargin: "0px 0px -60px 0px", threshold: 0.08 },
     );
 
-    document
-      .querySelectorAll(".fade-up, .fade-in")
-      .forEach((el) => observer.observe(el));
+    const reveal = (el: Element) => {
+      if (reduced) el.classList.add("visible");
+      else observer.observe(el);
+    };
 
     document
-      .querySelectorAll(
-        ".section-header, .portfolio-item, .service-card, .over-content, .over-visual, .contact-info, .contact-form-wrapper",
-      )
-      .forEach((el) => {
-        el.classList.add("fade-in");
-        observer.observe(el);
-      });
+      .querySelectorAll(".fade-up, .fade-in, .stagger-children")
+      .forEach(reveal);
 
-    document
-      .querySelectorAll(".portfolio-grid, .services-grid")
-      .forEach((grid) => {
-        grid.classList.add("stagger-children");
-        observer.observe(grid);
-      });
+    document.querySelectorAll(AUTO_REVEAL).forEach((el) => {
+      el.classList.add("fade-in");
+      reveal(el);
+    });
 
     return () => observer.disconnect();
   }, [key]);

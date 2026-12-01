@@ -22,6 +22,10 @@ export function LenisProvider({ children }: { children: ReactNode }) {
   const { pathname, hash } = useLocation();
 
   useEffect(() => {
+    // Smooth scrolling is zelf een bewegings-effect: wie "verminder beweging"
+    // aan heeft staan, krijgt gewoon de native scroll van de browser.
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+
     const instance = new Lenis();
     setLenis(instance);
     if (import.meta.env.DEV) (window as unknown as { __lenis?: Lenis }).__lenis = instance;

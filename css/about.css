@@ -55,6 +55,11 @@
   width: 100%;
   aspect-ratio: 4 / 5;
   object-fit: cover;
+  /* De portretten zijn smaller dan 4:5, dus cover snijdt verticaal bij. Met de
+     standaard (center) valt dat gelijk boven en onder weg en komt Jorens haar
+     tot op ~2px tegen de bovenrand. 30% verschuift de uitsnede omlaag: er blijft
+     lucht boven het hoofd en het overschot gaat er onderaan af. */
+  object-position: center 30%;
   border-radius: clamp(12px, 1.6vw, 22px);
 }
 

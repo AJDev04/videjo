@@ -1,0 +1,131 @@
+/* Scroll-hint — cream capsule met het gele logo-driehoekje dat naar beneden
+   glijdt, "SCROLL" in de display-font eronder. Staat boven de cookiebalk
+   (--cookie-bar-h wordt gezet door CookieBar). */
+
+.scroll-hint {
+  --sh-navy: var(--color-primary, #26225e);
+  --sh-cream: var(--color-cream, #faf8ce);
+  --sh-yellow: var(--color-accent-light, #ffe066);
+  --sh-ease: var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1));
+
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--cookie-bar-h, 0px) + clamp(18px, 3.6vh, 36px) + env(safe-area-inset-bottom, 0px));
+  z-index: 990; /* onder de nav en het menu (1000+) */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 6px 12px;
+  border: 0;
+  background: none;
+  color: var(--sh-cream);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 12px);
+  transition:
+    opacity 0.5s var(--sh-ease),
+    transform 0.5s var(--sh-ease),
+    color 0.25s var(--sh-ease),
+    bottom 0.4s ease,
+    visibility 0s linear 0.5s;
+}
+
+.scroll-hint.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+  transition:
+    opacity 0.7s var(--sh-ease),
+    transform 0.7s var(--sh-ease),
+    color 0.25s var(--sh-ease),
+    bottom 0.4s ease,
+    visibility 0s;
+}
+
+.scroll-hint__mouse {
+  display: block;
+  width: 26px;
+  height: auto;
+  overflow: visible;
+}
+
+.scroll-hint__mouse rect {
+  fill: rgba(38, 34, 94, 0.35);
+  stroke: currentColor;
+  stroke-width: 1.75;
+}
+
+.scroll-hint__drop {
+  fill: var(--sh-yellow);
+  animation: scroll-hint-drop 2.2s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+}
+
+@keyframes scroll-hint-drop {
+  0% {
+    transform: translateY(-3px);
+    opacity: 0;
+  }
+  22% {
+    opacity: 1;
+  }
+  62% {
+    transform: translateY(15px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(15px);
+    opacity: 0;
+  }
+}
+
+.scroll-hint__label {
+  font-family: var(--font-display, "proxima-nova-wide", sans-serif);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  /* letter-spacing zet ook ruimte ná de laatste letter: compenseer voor centrering */
+  padding-left: 0.26em;
+  opacity: 0.8;
+  transition: opacity 0.25s var(--sh-ease);
+}
+
+.scroll-hint:hover {
+  color: var(--sh-yellow);
+}
+
+.scroll-hint:hover .scroll-hint__label {
+  opacity: 1;
+}
+
+@media (max-width: 767px) {
+  .scroll-hint {
+    gap: 8px;
+  }
+
+  .scroll-hint__mouse {
+    width: 22px;
+  }
+
+  .scroll-hint__label {
+    font-size: 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-hint__drop {
+    animation: none;
+    transform: translateY(5px);
+  }
+
+  .scroll-hint,
+  .scroll-hint.is-visible {
+    transform: translate(-50%, 0);
+  }
+}

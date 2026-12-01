@@ -1,21 +1,28 @@
 import { useState } from "react";
 import TabSection from "./TabSection";
+import VidejoPlayer from "./VidejoPlayer";
 import { useT } from "../lib/i18n";
 import { useLanguage } from "../lib/lang";
-import { localized, type AdminProject } from "../lib/projects";
+import { localized, projectVideos, type AdminProject, type ProjectVideo } from "../lib/projects";
+import { streamId, videoStillAlt } from "../lib/seo";
 import projectBodyCss from "./ProjectBody.css?inline";
+import playerCss from "./VidejoPlayer.css?inline";
+
+type Embed =
+  | { kind: "player"; stream?: string; file?: string }
+  | { kind: "iframe"; src: string };
 
 /**
- * Zet een video-URL om naar een embed. Herkent Cloudflare Stream
- * (customer-<code>.cloudflarestream.com/<id> of de legacy videodelivery-host),
- * YouTube en Vimeo → iframe; al de rest → een gewone <video> (bv. een mp4).
+ * Zet een video om naar een embed. Cloudflare Stream (customer-<code>.
+ * cloudflarestream.com/<id> of de legacy videodelivery-host) en losse mp4's
+ * spelen in onze eigen VidejoPlayer — samen met het origineel uit R2 als dat er
+ * is. YouTube en Vimeo blijven een iframe met hun eigen player.
  */
-function toEmbed(url: string): { kind: "iframe" | "video"; src: string } {
-  // Cloudflare Stream — met of zonder trailing /iframe.
+function toEmbed({ url, original }: ProjectVideo): Embed {
   const cf = url.match(/(customer-[a-z0-9]+\.cloudflarestream\.com)\/([a-f0-9]{32})/i);
-  if (cf) return { kind: "iframe", src: `https://${cf[1]}/${cf[2]}/iframe` };
-  const cfAlt = url.match(/(?:iframe\.videodelivery\.net|watch\.cloudflarestream\.com)\/([a-f0-9]{32})/i);
-  if (cfAlt) return { kind: "iframe", src: `https://iframe.videodelivery.net/${cfAlt[1]}/iframe` };
+  if (cf) return { kind: "player", stream: `https://${cf[1]}/${cf[2]}`, file: original };
+  const cfAlt = url.match(/(?:iframe\.videodelivery\.net|watch\.cloudflarestream\.com|videodelivery\.net)\/([a-f0-9]{32})/i);
+  if (cfAlt) return { kind: "player", stream: `https://videodelivery.net/${cfAlt[1]}`, file: original };
 
   const yt = url.match(
     /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/|v\/)|youtu\.be\/)([\w-]{11})/,
@@ -24,7 +31,7 @@ function toEmbed(url: string): { kind: "iframe" | "video"; src: string } {
   const vimeo = url.match(/vimeo\.com\/(?:video\/)?(\d+)/);
   if (vimeo) return { kind: "iframe", src: `https://player.vimeo.com/video/${vimeo[1]}` };
 
-  return { kind: "video", src: url };
+  return { kind: "player", file: original || url };
 }
 
 /**
@@ -40,7 +47,7 @@ export default function ProjectBody({ project }: { project: AdminProject }) {
 
   const name = localized(project.name, lang);
   const info = localized(project.info, lang);
-  const videos = project.videos;
+  const videos = projectVideos(project);
   const count = Math.max(videos.length, 1); // minstens 1 (placeholder) slide
 
   const prev = () => setIndex((i) => Math.max(0, i - 1));
@@ -48,7 +55,7 @@ export default function ProjectBody({ project }: { project: AdminProject }) {
 
   return (
     <>
-      <style dangerouslySetInnerHTML={{ __html: projectBodyCss }} />
+      <style dangerouslySetInnerHTML={{ __html: projectBodyCss + playerCss }} />
 
       <TabSection title={name}>
         <div className="pb-showcase">
@@ -87,20 +94,33 @@ export default function ProjectBody({ project }: { project: AdminProject }) {
                   <span className="pb-slide-label">Binnenkort beelden</span>
                 </div>
               ) : (
-                videos.map((url, i) => {
-                  const embed = toEmbed(url);
+                videos.map((video, i) => {
+                  const embed = toEmbed(video);
+                  const hidden = i !== index;
                   return (
-                    <div className="pb-slide" key={i} aria-hidden={i !== index}>
+                    <div
+                      className="pb-slide"
+                      key={`${video.url}-${i}`}
+                      aria-hidden={hidden}
+                      // Verborgen slides niet bereikbaar met Tab (React 18 kent `inert` nog niet als prop).
+                      {...(hidden ? { inert: "" } : {})}
+                    >
                       {embed.kind === "iframe" ? (
                         <iframe
                           src={embed.src}
-                          title={`${name} — video ${i + 1}`}
+                          title={`${name} video ${i + 1}`}
                           loading="lazy"
                           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                           allowFullScreen
                         />
                       ) : (
-                        <video src={embed.src} controls preload="metadata" />
+                        <VidejoPlayer
+                          stream={embed.stream}
+                          file={embed.file}
+                          title={`${name} video ${i + 1}`}
+                          active={!hidden}
+                          posterAlt={videoStillAlt(streamId(video.url)?.id ?? "", name)}
+                        />
                       )}
                     </div>
                   );

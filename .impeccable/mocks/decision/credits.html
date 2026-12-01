@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800;125,900&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#26225e;--cream:#faf8ce;--yellow:#ffe066;--film:#df653a;--drones:#3974b7;--editing:#912b61;--photo:#3e914d}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1440px;height:900px;overflow:hidden}
+body{background:var(--navy);font-family:Outfit,sans-serif;color:var(--cream);position:relative}
+.wide{font-family:Archivo,sans-serif;font-stretch:125%;font-weight:900;text-transform:uppercase}
+.nav{position:absolute;top:22px;left:24px;right:24px;display:flex;justify-content:space-between;align-items:center}
+.logo{color:var(--cream);font-size:22px;line-height:.82}
+.nav-r{display:flex;gap:12px}
+.talk{background:var(--yellow);color:var(--navy);font-size:14px;padding:12px 24px;border-radius:11px}
+.burger{width:44px;height:44px;border-radius:11px;background:var(--cream)}
+.star{position:absolute;top:118px;left:0;right:0;text-align:center}
+.star small{display:block;color:var(--yellow);font-family:Archivo;font-stretch:125%;font-weight:800;font-size:22px;letter-spacing:.14em;margin-bottom:10px}
+.star h1{font-size:104px;line-height:.9;color:var(--cream)}
+/* centre-gutter credits */
+.credits{position:absolute;top:278px;left:0;right:0}
+.cr{display:grid;grid-template-columns:1fr 1fr;column-gap:44px;align-items:baseline;margin-bottom:12px}
+.cr .role{text-align:right;color:var(--yellow);font-family:Archivo;font-stretch:125%;font-weight:800;font-size:22px;letter-spacing:.08em;text-transform:uppercase}
+.cr .name{text-align:left;font-size:24px;font-weight:600}
+.gutter{position:absolute;left:719px;top:270px;width:2px;height:590px;background:rgba(250,248,206,.12)}
+/* the form, on the same gutter */
+.form{position:absolute;top:452px;left:0;right:0}
+.form .cr{margin-bottom:18px}
+.form .role{color:rgba(250,248,206,.62);font-size:22px}
+.input{width:520px;border-bottom:2px solid rgba(250,248,206,.3);padding:6px 0 10px;font-size:22px;color:rgba(250,248,206,.42)}
+.input.tall{height:74px}
+.chips{display:flex;gap:10px}
+.chip{font-family:Archivo;font-stretch:125%;font-weight:900;font-size:15px;text-transform:uppercase;padding:10px 16px;border-radius:11px;border:3px solid currentColor}
+.c1{color:#f08a63}.c2{color:#7fb0ea;background:var(--drones);border-color:var(--drones);color:var(--cream)}.c3{color:#d77fb0}.c4{color:#7fca8c}
+.send{display:inline-block;background:var(--yellow);color:var(--navy);font-size:16px;padding:18px 34px;border-radius:11px}
+.next{position:absolute;bottom:20px;left:0;right:0;text-align:center;font-size:22px;opacity:.5}
+</style></head><body>
+<div class="nav"><div class="logo wide">VID<br>EJO</div><div class="nav-r"><div class="talk wide">Let's talk</div><div class="burger"></div></div></div>
+
+<div class="star"><small>In de hoofdrol</small><h1 class="wide">Jouw merk</h1></div>
+
+<div class="gutter"></div>
+<div class="credits">
+  <div class="cr"><span class="role">Film · Drones · Editing · Photo</span><span class="name">Joren &amp; Alexandre</span></div>
+  <div class="cr"><span class="role">Mail</span><span class="name">info@videjo.be</span></div>
+  <div class="cr"><span class="role">Bel</span><span class="name">+32 494 27 62 76 &nbsp;/&nbsp; +32 475 83 13 51</span></div>
+  <div class="cr"><span class="role">Volg</span><span class="name">LinkedIn · Instagram · TikTok</span></div>
+</div>
+
+<div class="form">
+  <div class="cr"><span class="role wide">Naam</span><span class="input">Je naam</span></div>
+  <div class="cr"><span class="role wide">Bedrijf</span><span class="input">Optioneel</span></div>
+  <div class="cr"><span class="role wide">E-mail</span><span class="input">jij@voorbeeld.be</span></div>
+  <div class="cr"><span class="role wide">Waarvoor</span><span class="chips"><span class="chip c1">Film</span><span class="chip c2">Drones</span><span class="chip c3">Editing</span><span class="chip c4">Photo</span></span></div>
+  <div class="cr"><span class="role wide">Project</span><span class="input tall">Vertel kort waar we je mee kunnen helpen…</span></div>
+  <div class="cr"><span></span><span><span class="send wide">Verstuur bericht</span></span></div>
+</div>
+<div class="next">↓ post-credits: on-set video van Joren &amp; Alexandre (21:9)</div>
+</body></html>

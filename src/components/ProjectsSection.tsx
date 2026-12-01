@@ -4,24 +4,8 @@ import { useT } from "../lib/i18n";
 import { useLanguage } from "../lib/lang";
 import { localized } from "../lib/projects";
 import { useProjects } from "../lib/useProjects";
+import { projectThumb } from "../lib/seo";
 import SmartLink from "./SmartLink";
-
-const CF_THUMBS: Record<string, string> = {
-  "t-misverstand": "https://imagedelivery.net/VikWnsttIHX_i1Cykp4eeA/26136925-7e9f-4c77-8e30-b4bfc98d6d00/public",
-  appelmans:    "https://imagedelivery.net/VikWnsttIHX_i1Cykp4eeA/e0823330-e015-4957-a57e-eca0110b6b00/public",
-  primero:      "https://imagedelivery.net/VikWnsttIHX_i1Cykp4eeA/841a3c47-60ef-482d-a0e2-3b45ce2d4e00/public",
-  mossmasters:  "https://imagedelivery.net/VikWnsttIHX_i1Cykp4eeA/7ee640f1-31da-43f9-72f7-44a36cf0f900/public",
-};
-
-/** Thumbnail voor een project: expliciete CF Images-URL heeft voorrang, anders auto-gegenereerd van Stream. */
-function getThumb(slug: string, videos: string[]): string | null {
-  if (CF_THUMBS[slug]) return CF_THUMBS[slug];
-  for (const url of videos) {
-    const cf = url.match(/(customer-[a-z0-9]+\.cloudflarestream\.com)\/([a-f0-9]{32})/i);
-    if (cf) return `https://${cf[1]}/${cf[2]}/thumbnails/thumbnail.jpg?time=1s&height=640`;
-  }
-  return null;
-}
 
 const GAP = 24;
 /** Pinnen alleen op desktop; daaronder gewoon native horizontaal scrollen. */
@@ -34,6 +18,10 @@ const NAV_H = 88;
 
 const clamp = (v: number, lo: number, hi: number) =>
   Math.min(hi, Math.max(lo, v));
+
+/** Pinnen is een forse scroll-gestuurde beweging: uit bij "verminder beweging". */
+const prefersReducedMotion = () =>
+  window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
 
 /**
  * Projecten-sectie met "pinned horizontal scroll": zodra het panel in beeld
@@ -88,7 +76,7 @@ export default function ProjectsSection() {
     const track = trackRef.current;
     if (!section || !viewport || !track) return;
 
-    const canPin = window.matchMedia(PIN_QUERY).matches;
+    const canPin = window.matchMedia(PIN_QUERY).matches && !prefersReducedMotion();
     const overflow = canPin
       ? Math.max(0, track.scrollWidth - viewport.clientWidth)
       : 0;
@@ -259,7 +247,7 @@ export default function ProjectsSection() {
               <div className="carousel-track" ref={trackRef}>
                 {projects.map((p) => {
                   const name = localized(p.name, lang);
-                  const thumb = getThumb(p.slug, p.videos);
+                  const thumb = projectThumb(p.slug, p.videos, name);
                   return (
                     <SmartLink
                       className="project-card"
@@ -268,10 +256,17 @@ export default function ProjectsSection() {
                       aria-label={name}
                     >
                       {thumb ? (
-                        <img src={thumb} alt="" loading="lazy" />
+                        // Alt-tekst voor Google Images; schermlezers lezen de
+                        // aria-label van de link, dus dit dubbelt niet.
+                        <img
+                          src={thumb.src}
+                          alt={thumb.alt}
+                          loading="lazy"
+                          decoding="async"
+                        />
                       ) : (
                         <span className="project-card-logo">
-                          <img src={p.logo} alt="" />
+                          <img src={p.logo} alt={`Logo van ${name}`} loading="lazy" decoding="async" />
                         </span>
                       )}
                       <span className="project-card-scrim" aria-hidden="true" />

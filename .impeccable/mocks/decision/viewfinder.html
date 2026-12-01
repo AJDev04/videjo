@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800;125,900&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#26225e;--cream:#faf8ce;--yellow:#ffe066;--film:#df653a;--drones:#3974b7;--editing:#912b61;--photo:#3e914d}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1440px;height:900px;overflow:hidden}
+body{background:var(--cream);font-family:Outfit,sans-serif;color:var(--navy);position:relative}
+.wide{font-family:Archivo,sans-serif;font-stretch:125%;font-weight:900;text-transform:uppercase}
+.band{position:absolute;inset:0 0 auto 0;height:330px;background:var(--navy)}
+.nav{position:absolute;top:22px;left:24px;right:24px;display:flex;justify-content:space-between;align-items:center}
+.logo{color:var(--cream);font-size:22px;line-height:.82;letter-spacing:-.02em}
+.nav-r{display:flex;gap:12px}
+.talk{background:var(--yellow);color:var(--navy);font-size:14px;padding:12px 24px;border-radius:11px}
+.burger{width:44px;height:44px;border-radius:11px;background:var(--cream)}
+h1{position:absolute;left:72px;top:162px;color:var(--yellow);font-size:104px;line-height:.9;letter-spacing:-.01em}
+.lead{position:absolute;left:76px;top:282px;color:var(--cream);font-size:22px;font-weight:600;opacity:.9}
+/* viewfinder: straddles navy band + cream */
+.vf{position:absolute;left:792px;top:118px;width:576px;height:520px;border-radius:24px;overflow:hidden;
+  background:linear-gradient(160deg,#4a3d6e 0%,#2b2340 45%,#171329 100%);border:6px solid var(--navy)}
+.vf .ph{position:absolute;inset:0;display:grid;place-items:center;color:rgba(250,248,206,.5);font-size:22px;font-weight:600;text-align:center}
+.br{position:absolute;width:46px;height:46px;border:4px solid var(--cream)}
+.br.tl{top:22px;left:22px;border-right:0;border-bottom:0;border-top-left-radius:10px}
+.br.tr{top:22px;right:22px;border-left:0;border-bottom:0;border-top-right-radius:10px}
+.br.bl{bottom:22px;left:22px;border-right:0;border-top:0;border-bottom-left-radius:10px}
+.br.brr{bottom:22px;right:22px;border-left:0;border-top:0;border-bottom-right-radius:10px}
+.rec{position:absolute;top:34px;left:84px;display:flex;align-items:center;gap:10px;color:var(--cream);font-size:22px;font-weight:700;letter-spacing:.08em}
+.rec i{width:16px;height:16px;border-radius:50%;background:var(--film)}
+.tc{position:absolute;top:34px;right:84px;color:var(--cream);font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}
+.who{position:absolute;bottom:34px;left:84px;color:var(--cream);font-size:22px;font-weight:700}
+.lines{position:absolute;left:792px;top:668px;width:576px;display:grid;gap:14px}
+.lines a{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid rgba(38,34,94,.18);padding-bottom:12px;font-size:24px;font-weight:600}
+.lines a span{font-family:Archivo;font-stretch:125%;font-weight:800;font-size:13px;letter-spacing:.06em;opacity:.6}
+/* form */
+.form{position:absolute;left:72px;top:380px;width:620px}
+.lbl{font-family:Archivo;font-stretch:125%;font-weight:800;font-size:12px;letter-spacing:.06em;opacity:.65;text-transform:uppercase;margin-bottom:10px}
+.chips{display:flex;gap:10px;margin-bottom:30px}
+.chip{font-family:Archivo;font-stretch:125%;font-weight:900;font-size:15px;text-transform:uppercase;padding:12px 18px;border-radius:11px;border:3px solid currentColor}
+.chip.on{color:var(--cream)!important;}
+.c1{color:var(--film)} .c1.on{background:var(--film);border-color:var(--film)}
+.c2{color:var(--drones)} .c3{color:var(--editing)} .c4{color:var(--photo)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.field{margin-bottom:24px}
+.input{border-bottom:2px solid rgba(38,34,94,.25);padding:10px 0;font-size:22px;color:rgba(38,34,94,.42)}
+.input.tall{height:82px}
+.send{display:inline-block;margin-top:4px;background:var(--yellow);color:var(--navy);font-size:16px;padding:18px 34px;border-radius:11px}
+</style></head><body>
+<div class="band">
+  <div class="nav"><div class="logo wide">VID<br>EJO</div><div class="nav-r"><div class="talk wide">Let's talk</div><div class="burger"></div></div></div>
+  <h1 class="wide">Contact</h1>
+  <p class="lead">Laten we jouw visie een realiteit maken.</p>
+</div>
+
+<div class="vf">
+  <div class="ph">On-set foto / video<br>Joren &amp; Alexandre aan het werk</div>
+  <div class="br tl"></div><div class="br tr"></div><div class="br bl"></div><div class="br brr"></div>
+  <div class="rec"><i></i>REC</div>
+  <div class="tc">00:00:12:08</div>
+  <div class="who">Joren &amp; Alexandre — je aanspreekpunt</div>
+</div>
+
+<div class="lines">
+  <a>info@videjo.be <span>Mail</span></a>
+  <a>+32 494 27 62 76 <span>Bel</span></a>
+  <a>+32 475 83 13 51 <span>Bel</span></a>
+</div>
+
+<div class="form">
+  <div class="lbl">Waarvoor?</div>
+  <div class="chips"><span class="chip c1 on">Film</span><span class="chip c2">Drones</span><span class="chip c3">Editing</span><span class="chip c4">Photo</span></div>
+  <div class="row">
+    <div class="field"><div class="lbl">Naam</div><div class="input">Je naam</div></div>
+    <div class="field"><div class="lbl">Bedrijf</div><div class="input">Optioneel</div></div>
+  </div>
+  <div class="field"><div class="lbl">E-mail</div><div class="input">jij@voorbeeld.be</div></div>
+  <div class="field"><div class="lbl">Project</div><div class="input tall">Vertel kort waar we je mee kunnen helpen…</div></div>
+  <span class="send wide">Verstuur bericht</span>
+</div>
+</body></html>

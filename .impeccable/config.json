@@ -1,0 +1,62 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/viewfinder.html"
+        ],
+        "createdAt": "2026-11-11T17:55:06.187Z",
+        "reason": "Claude: throwaway decision-page skeleton sketch; faint text is placeholder copy, page renders it as bars; not shipped"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/credits.html"
+        ],
+        "createdAt": "2026-11-11T17:55:06.203Z",
+        "reason": "Claude: throwaway decision-page skeleton sketch; faint text is placeholder copy, page renders it as bars; not shipped"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/slate.html"
+        ],
+        "createdAt": "2026-11-11T17:55:06.219Z",
+        "reason": "Claude: throwaway decision-page skeleton sketch; faint text is placeholder copy, page renders it as bars; not shipped"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/r1/ticket.html"
+        ],
+        "createdAt": "2026-11-11T18:00:58.710Z",
+        "reason": "Claude: throwaway decision-page skeleton sketch; faint text is placeholder copy, page renders it as bars; not shipped"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/r1/chat.html"
+        ],
+        "createdAt": "2026-11-11T18:00:58.727Z",
+        "reason": "Claude: throwaway decision-page skeleton sketch; faint text is placeholder copy, page renders it as bars; not shipped"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/r1/sentence.html"
+        ],
+        "createdAt": "2026-11-11T18:00:58.744Z",
+        "reason": "Claude: throwaway decision-page skeleton sketch; faint text is placeholder copy, page renders it as bars; not shipped"
+      }
+    ]
+  }
+}

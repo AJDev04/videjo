@@ -23,20 +23,27 @@ export default function CookieBar() {
   // de pagina (bv. de BTW-regel in de footer). Reserveer onderaan de body exact
   // de hoogte van de balk zolang hij zichtbaar is, en geef die ruimte weer vrij
   // zodra hij wegschuift. Lenis pikt de nieuwe hoogte vanzelf op (ResizeObserver).
+  // Dezelfde hoogte gaat ook als --cookie-bar-h naar <html>, zodat andere
+  // vaste elementen onderaan (de scroll-hint) erboven kunnen blijven.
   useEffect(() => {
+    const root = document.documentElement;
     if (hidden || closing) {
       document.body.style.paddingBottom = "";
+      root.style.removeProperty("--cookie-bar-h");
       return;
     }
     const apply = () => {
       const h = barRef.current?.offsetHeight ?? 0;
       document.body.style.paddingBottom = h ? `${h}px` : "";
+      if (h) root.style.setProperty("--cookie-bar-h", `${h}px`);
+      else root.style.removeProperty("--cookie-bar-h");
     };
     apply();
     window.addEventListener("resize", apply);
     return () => {
       window.removeEventListener("resize", apply);
       document.body.style.paddingBottom = "";
+      root.style.removeProperty("--cookie-bar-h");
     };
   }, [hidden, closing]);
 
@@ -52,6 +59,8 @@ export default function CookieBar() {
     <div
       id="cookie-bar"
       ref={barRef}
+      role="region"
+      aria-label={t.cookie.label}
       style={closing ? { transform: "translateY(100%)" } : undefined}
     >
       <span>

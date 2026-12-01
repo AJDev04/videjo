@@ -4,7 +4,12 @@ import BrandHero from "../components/BrandHero";
 import TabSection from "../components/TabSection";
 import { useT } from "../lib/i18n";
 import { sendContact } from "../lib/contact";
+import { ORG_ID, breadcrumbJsonLd, webPageJsonLd } from "../lib/seo";
 import contactCss from "../../css/contact.css?inline";
+
+const TITLE = "Contact | Videoproductie aanvragen bij VIDEJO in Dilbeek";
+const DESCRIPTION =
+  "Plan een gesprek over je bedrijfsfilm, dronebeelden of fotoshoot. Mail info@videjo.be of bel +32 494 27 62 76. VIDEJO, videoproductie vanuit Dilbeek.";
 
 // Centraal contactadres (zelfde als waar het EmailJS-formulier naartoe stuurt).
 const EMAIL = "info@videjo.be";
@@ -86,8 +91,8 @@ export const Component = () => {
   return (
     <>
       <Seo
-        title="Contact | VIDEJO"
-        description="Neem contact op met VIDEJO. Vertel ons over je project — film, drone, motion of fotografie — en we maken jouw visie een realiteit."
+        title={TITLE}
+        description={DESCRIPTION}
         canonical="https://videjo.be/contact"
         og={{
           title: "Contact | VIDEJO",
@@ -95,9 +100,14 @@ export const Component = () => {
             "Neem contact op met VIDEJO en laat ons jouw visie een realiteit maken.",
           type: "website",
           url: "https://videjo.be/contact",
-          image: "https://videjo.be/images/og-image.jpg",
           locale: "nl_BE",
         }}
+        jsonLd={[
+          webPageJsonLd("ContactPage", "/contact", TITLE, DESCRIPTION, {
+            mainEntity: { "@id": ORG_ID },
+          }),
+          breadcrumbJsonLd([{ name: "Contact", path: "/contact" }]),
+        ]}
         pageCss={contactCss}
       />
 
@@ -144,6 +154,7 @@ export const Component = () => {
                 id="naam"
                 name="naam"
                 type="text"
+                autoComplete="name"
                 required
                 value={form.naam}
                 onChange={update("naam")}
@@ -157,6 +168,7 @@ export const Component = () => {
                 id="bedrijf"
                 name="bedrijf"
                 type="text"
+                autoComplete="organization"
                 value={form.bedrijf}
                 onChange={update("bedrijf")}
                 placeholder={t.contact.bedrijfPh}
@@ -169,6 +181,8 @@ export const Component = () => {
                 id="email"
                 name="email"
                 type="email"
+                autoComplete="email"
+                inputMode="email"
                 required
                 value={form.email}
                 onChange={update("email")}
@@ -192,18 +206,19 @@ export const Component = () => {
               type="submit"
               className="contact-submit"
               disabled={status === "sending"}
+              aria-busy={status === "sending"}
             >
               {status === "sending" ? t.contact.sending : t.contact.submit}
             </button>
 
-            {status === "sent" && (
-              <p className="contact-note">{t.contact.note}</p>
-            )}
-            {status === "error" && (
-              <p className="contact-note contact-note--error">
-                {t.contact.error}
-              </p>
-            )}
+            <p
+              className={`contact-note${status === "error" ? " contact-note--error" : ""}`}
+              role="status"
+              aria-live="polite"
+            >
+              {status === "sent" && t.contact.note}
+              {status === "error" && t.contact.error}
+            </p>
           </form>
         </div>
       </TabSection>

@@ -341,6 +341,92 @@
   background: rgba(255, 255, 255, 0.1);
 }
 
+.adm-mini:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* ---- Video's + originelen ---- */
+.adm-hint {
+  margin: 0 0 0.4rem;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  opacity: 0.75;
+}
+
+.adm-video {
+  padding: 0.6rem;
+  margin-bottom: 0.6rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.adm-video .adm-original-row {
+  margin-bottom: 0;
+}
+
+.adm-original-row input {
+  font-size: 0.85rem !important;
+}
+
+.adm-original-row input:disabled {
+  opacity: 0.6;
+}
+
+/* Upload-knop: een label met een verborgen file-input erin. */
+.adm-upload {
+  position: relative;
+  align-self: stretch;
+  display: inline-flex;
+  align-items: center;
+  border-color: var(--adm-accent);
+  color: var(--adm-accent);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.adm-upload.is-busy {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.adm-upload input[type="file"] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  width: 100%;
+  padding: 0;
+  border: 0;
+}
+
+.adm-upload:focus-within {
+  outline: 2px solid var(--adm-accent);
+  outline-offset: 1px;
+}
+
+.adm-upload-status {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin-top: 0.5rem;
+  font-size: 0.8rem;
+}
+
+.adm-progress {
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.15);
+  overflow: hidden;
+}
+
+.adm-progress i {
+  display: block;
+  height: 100%;
+  background: var(--adm-accent);
+  transition: width 0.2s ease;
+}
+
 /* Knoppen */
 .adm-actions {
   display: flex;

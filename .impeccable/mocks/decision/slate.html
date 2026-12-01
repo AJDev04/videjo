@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800;125,900&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#26225e;--cream:#faf8ce;--yellow:#ffe066;--film:#df653a;--drones:#3974b7;--editing:#912b61;--photo:#3e914d}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1440px;height:900px;overflow:hidden}
+body{background:var(--cream);font-family:Outfit,sans-serif;color:var(--navy);position:relative}
+.wide{font-family:Archivo,sans-serif;font-stretch:125%;font-weight:900;text-transform:uppercase}
+.top{position:absolute;inset:0 0 auto 0;height:88px;background:var(--navy)}
+.nav{position:absolute;top:22px;left:24px;right:24px;display:flex;justify-content:space-between;align-items:center}
+.logo{color:var(--cream);font-size:22px;line-height:.82}
+.nav-r{display:flex;gap:12px}
+.talk{background:var(--yellow);color:var(--navy);font-size:14px;padding:12px 24px;border-radius:11px}
+.burger{width:44px;height:44px;border-radius:11px;background:var(--cream)}
+h1{position:absolute;left:72px;top:132px;font-size:128px;line-height:.88;color:var(--navy)}
+h1 em{font-style:normal;color:var(--yellow);-webkit-text-stroke:0;background:var(--navy);padding:0 14px;border-radius:14px}
+.lines{position:absolute;left:76px;top:400px;display:grid;gap:8px;font-size:24px;font-weight:600}
+.photo{position:absolute;left:72px;top:540px;width:560px;height:300px;border-radius:22px;background:linear-gradient(160deg,#4a3d6e,#1b1630);display:grid;place-items:center;color:rgba(250,248,206,.55);font-size:22px;font-weight:600;text-align:center}
+/* slate */
+.slate{position:absolute;left:720px;top:186px;width:648px;height:670px}
+.clapper{position:absolute;left:0;top:0;width:648px;height:70px;border-radius:14px 14px 4px 4px;transform-origin:8px 70px;transform:rotate(-7deg);
+  background:repeating-linear-gradient(-45deg,var(--film) 0 46px,var(--cream) 46px 58px,var(--drones) 58px 104px,var(--cream) 104px 116px,var(--editing) 116px 162px,var(--cream) 162px 174px,var(--photo) 174px 220px,var(--cream) 220px 232px);border:5px solid var(--navy)}
+.board{position:absolute;left:0;top:84px;width:648px;height:586px;background:var(--navy);border-radius:6px 6px 26px 26px;color:var(--cream);padding:0}
+.cell{position:absolute;border-color:rgba(250,248,206,.28);border-style:solid;border-width:0;padding:18px 26px}
+.cell .lbl{font-family:Archivo;font-stretch:125%;font-weight:800;font-size:12px;letter-spacing:.1em;color:var(--yellow);margin-bottom:8px}
+.cell .val{font-size:22px;color:rgba(250,248,206,.45)}
+.a{left:0;top:0;width:420px;height:96px;border-right-width:2px;border-bottom-width:2px}
+.b{left:420px;top:0;width:228px;height:96px;border-bottom-width:2px}
+.b .val{color:var(--cream);font-variant-numeric:tabular-nums}
+.c{left:0;top:96px;width:324px;height:96px;border-right-width:2px;border-bottom-width:2px}
+.d{left:324px;top:96px;width:324px;height:96px;border-bottom-width:2px}
+.e{left:0;top:192px;width:648px;height:100px;border-bottom-width:2px}
+.chips{display:flex;gap:10px}
+.chip{font-family:Archivo;font-stretch:125%;font-weight:900;font-size:15px;padding:10px 16px;border-radius:11px;border:3px solid currentColor;text-transform:uppercase}
+.k1{color:#f08a63}.k2{color:#7fb0ea}.k3{color:var(--cream);background:var(--editing);border-color:var(--editing)}.k4{color:#7fca8c}
+.f{left:0;top:292px;width:648px;height:190px}
+.send{position:absolute;left:26px;bottom:30px;background:var(--yellow);color:var(--navy);font-size:16px;padding:18px 34px;border-radius:11px}
+.take{position:absolute;right:26px;bottom:38px;font-family:Archivo;font-stretch:125%;font-weight:800;font-size:22px;color:rgba(250,248,206,.5)}
+</style></head><body>
+<div class="top"><div class="nav"><div class="logo wide">VID<br>EJO</div><div class="nav-r"><div class="talk wide">Let's talk</div><div class="burger"></div></div></div></div>
+
+<h1 class="wide">Let's<br><em>talk</em></h1>
+<div class="lines"><span>info@videjo.be</span><span>+32 494 27 62 76 · +32 475 83 13 51</span></div>
+<div class="photo">On-set foto<br>Joren &amp; Alexandre</div>
+
+<div class="slate">
+  <div class="clapper"></div>
+  <div class="board">
+    <div class="cell a"><div class="lbl">PRODUCTIE / BEDRIJF</div><div class="val">Optioneel</div></div>
+    <div class="cell b"><div class="lbl">DATUM</div><div class="val">11.11.2026</div></div>
+    <div class="cell c"><div class="lbl">NAAM</div><div class="val">Je naam</div></div>
+    <div class="cell d"><div class="lbl">E-MAIL</div><div class="val">jij@voorbeeld.be</div></div>
+    <div class="cell e"><div class="lbl">SCENE · WAARVOOR?</div><div class="chips"><span class="chip k1">Film</span><span class="chip k2">Drones</span><span class="chip k3">Editing</span><span class="chip k4">Photo</span></div></div>
+    <div class="cell f"><div class="lbl">PROJECT</div><div class="val">Vertel kort waar we je mee kunnen helpen…</div></div>
+    <span class="send wide">Clap &amp; verstuur</span>
+    <span class="take">TAKE 01</span>
+  </div>
+</div>
+</body></html>

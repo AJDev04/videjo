@@ -2,119 +2,142 @@
    VIDEJO Website Styles
    ======================================== */
 
-/* Fonts */
-/*Outfit (body); Proxima Nova Wide (titels) wordt geladen via de Typekit-link in index.html*/
-@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap");
+/* Fonts: Outfit (body) en proxima-nova-wide (titels) worden allebei als
+   <link> in index.html geladen — niet via @import, want deze stylesheet wordt
+   per route inline geïnjecteerd en een @import zou dan pas ná het parsen
+   beginnen te downloaden. */
 
 /* CSS Variables */
 :root {
-  --color-primary: #26225e;
-  --color-cream: #faf8ce;
-  --color-accent-light: #ffe066;
+	--color-primary: #26225e;
+	--color-cream: #faf8ce;
+	--color-accent-light: #ffe066;
 
-  --color-motion: #912b61;
-  --color-film: #df653a;
-  --color-drones: #3974b7;
-  --color-photography: #3e914d;
-  --color-auto: #00d4aa;
+	--color-editing: #912b61;
+	--color-film: #df653a;
+	--color-drones: #3974b7;
+	--color-photography: #3e914d;
 
-  --font-main: "Outfit", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-display:
-    "proxima-nova-wide", -apple-system, BlinkMacSystemFont, sans-serif;
+	--font-main: "Outfit", -apple-system, BlinkMacSystemFont, sans-serif;
+	--font-display:
+		"proxima-nova-wide", -apple-system, BlinkMacSystemFont, sans-serif;
 
-  --space-xs: 0.5rem;
-  --space-sm: 1rem;
-  --space-md: 2rem;
-  --space-lg: 4rem;
-  --space-xl: 6rem;
-  --space-2xl: 8rem;
-  --space-cards: 20rem;
+	--space-xs: 0.5rem;
+	--space-sm: 1rem;
+	--space-md: 2rem;
+	--space-lg: 4rem;
+	--space-xl: 6rem;
+	--space-2xl: 8rem;
+	--space-cards: 20rem;
 
-  --transition: 0.3s ease;
-  --radius: 11px;
-  --radius-lg: 24px;
+	--transition: 0.3s ease;
+	--radius: 11px;
+	--radius-lg: 24px;
 
-  /* Hoogte van de (vaste) nav-balk; gebruikt om sticky/pin eronder te zetten.
+	/* Hoogte van de (vaste) nav-balk; gebruikt om sticky/pin eronder te zetten.
      Moet gelijk lopen met NAV_H in ProjectsSection.tsx. */
-  --nav-h: 88px;
+	--nav-h: 88px;
 
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-in-out: cubic-bezier(0.87, 0, 0.13, 1);
+	--ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+	--ease-in-out: cubic-bezier(0.87, 0, 0.13, 1);
+
+	/* Zichtbare toetsenbord-focus. Geel op navy, navy op crème — altijd contrast. */
+	--focus-ring: var(--color-accent-light);
+	--focus-ring-dark: var(--color-primary);
 }
 
 #cookie-bar {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  z-index: 9998;
-  background: rgba(7, 6, 15, 0.92);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-top: 1px solid rgba(250, 248, 206, 0.08);
-  padding: 1rem 2rem;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.5rem;
-  flex-wrap: wrap;
-  font-family: var(--font-main);
-  font-size: 12px;
-  color: rgba(250, 248, 206, 0.5);
-  transform: translateY(0);
-  transition: transform 0.4s ease;
+	position: fixed;
+	bottom: 0;
+	left: 0;
+	right: 0;
+	z-index: 9998;
+	background: rgba(7, 6, 15, 0.92);
+	backdrop-filter: blur(14px);
+	-webkit-backdrop-filter: blur(14px);
+	border-top: 1px solid rgba(250, 248, 206, 0.08);
+	padding: 1rem 2rem;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1.5rem;
+	flex-wrap: wrap;
+	font-family: var(--font-main);
+	font-size: 12px;
+	color: rgba(250, 248, 206, 0.5);
+	transform: translateY(0);
+	transition: transform 0.4s ease;
 }
 
 #cookie-bar button {
-  background: none;
-  border: 1px solid rgba(250, 248, 206, 0.2);
-  color: rgba(250, 248, 206, 0.6);
-  padding: 6px 18px;
-  font-family: var(--font-main);
-  font-size: 11px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  cursor: pointer;
-  white-space: nowrap;
-  transition:
-    border-color 0.2s,
-    color 0.2s;
+	background: none;
+	border: 1px solid rgba(250, 248, 206, 0.2);
+	color: rgba(250, 248, 206, 0.6);
+	padding: 6px 18px;
+	font-family: var(--font-main);
+	font-size: 11px;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	cursor: pointer;
+	white-space: nowrap;
+	transition:
+		border-color 0.2s,
+		color 0.2s;
 }
 
 #cookie-bar button:hover {
-  border-color: rgba(250, 248, 206, 0.5);
-  color: var(--color-cream);
+	border-color: rgba(250, 248, 206, 0.5);
+	color: var(--color-cream);
 }
 
 /* Reset & Base */
 *,
 *::before,
 *::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
 }
 
 html {
-  scroll-behavior: smooth;
-  font-size: 16px;
-  /* Op de root (niet op body): voorkomt horizontale overflow zonder een
+	/* Bewust GEEN scroll-behavior:smooth — Lenis doet de smooth scrolling en de
+     twee samen geven een dubbele, stotende animatie bij anker-links. */
+	font-size: 16px;
+	/* Op de root (niet op body): voorkomt horizontale overflow zonder een
      aparte scroll-container te maken, zodat position:sticky blijft werken. */
-  overflow-x: hidden;
+	overflow-x: hidden;
 }
 
 body {
-  font-family: var(--font-main);
-  font-weight: 400;
-  line-height: 1.6;
-  color: var(--color-cream);
+	font-family: var(--font-main);
+	font-weight: 400;
+	line-height: 1.6;
+	color: var(--color-cream);
 
-  background-color: var(--color-primary);
-  -webkit-user-select: none; /* Safari */
-  -ms-user-select: none; /* IE 10 and Elder */
-  user-select: none;
-  scroll-behavior: smooth;
-  transition: opacity 0.35s ease;
+	background-color: var(--color-primary);
+	transition: opacity 0.35s ease;
+}
+
+/* Selecteren blijft uit op de decoratieve chrome (woordmerken, nav-overlay,
+   tegels, knoppen) — dat was de oorspronkelijke bedoeling — maar staat wél aan
+   op echte inhoud. Voorheen zat user-select:none op <body>, waardoor bezoekers
+   ook e-mailadressen, telefoonnummers en projectteksten niet konden kopiëren. */
+.nav-overlay,
+.nav-logo,
+.nav-btn,
+.footer-wordmark,
+.footer-copy,
+.expertise-tile,
+.brand-hero,
+.hero-content,
+.btn {
+	-webkit-user-select: none;
+	user-select: none;
+}
+
+::selection {
+	background: var(--color-accent-light);
+	color: var(--color-primary);
 }
 
 h1,
@@ -123,40 +146,93 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: var(--font-display);
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
+	font-family: var(--font-display);
+	font-weight: 700;
+	line-height: 1.1;
+	letter-spacing: -0.02em;
 }
 
 h1 {
-  font-size: clamp(2.5rem, 8vw, 5rem);
+	font-size: clamp(2.5rem, 8vw, 5rem);
 }
 
 a {
-  color: inherit;
-  text-decoration: none;
+	color: inherit;
+	text-decoration: none;
+}
+
+/* Toetsenbord-focus. :focus-visible zodat muisklikken géén ring krijgen. */
+:focus-visible {
+	outline: 3px solid var(--focus-ring);
+	outline-offset: 3px;
+	border-radius: 4px;
+}
+
+/* Op crème vlakken is geel onleesbaar → navy ring. */
+.tab-section :focus-visible,
+.projects :focus-visible,
+.clients :focus-visible,
+.footer :focus-visible {
+	outline-color: var(--focus-ring-dark);
+}
+
+.footer-panel :focus-visible {
+	outline-color: var(--focus-ring);
+}
+
+/* Skip-link: onzichtbaar tot hij focus krijgt, dan een nette navy pil
+   linksboven — zelfde vormtaal als de nav-knoppen. */
+.skip-link {
+	position: fixed;
+	top: 12px;
+	left: 12px;
+	z-index: 1001;
+	padding: 0.7rem 1.3rem;
+	background: var(--color-accent-light);
+	color: var(--color-primary);
+	border-radius: var(--radius);
+	font-family: var(--font-display);
+	font-weight: 900;
+	font-size: 0.85rem;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	transform: translateY(calc(-100% - 20px));
+	transition: transform 0.25s var(--ease-out);
+}
+
+.skip-link:focus-visible {
+	transform: translateY(0);
+}
+
+/* Doel van de skip-link. tabindex=-1 maakt het programmatisch focusbaar zodat
+   de focus echt mee verspringt; de ring hoort bij de link, niet bij het blok. */
+#main {
+	scroll-margin-top: var(--nav-h);
+}
+
+#main:focus {
+	outline: none;
 }
 
 b {
-  font-weight: 900;
+	font-weight: 900;
 }
 
 img,
 svg {
-  max-width: 100%;
+	max-width: 100%;
 }
 
 ul {
-  list-style: none;
+	list-style: none;
 }
 
 /* Container */
 .container {
-  width: 100%;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 var(--space-md);
+	width: 100%;
+	max-width: 1200px;
+	margin: 0 auto;
+	padding: 0 var(--space-md);
 }
 
 /* ========================================
@@ -165,139 +241,139 @@ ul {
 
 /* BLUR-BALK: verschijnt achter de nav zodra er gescrolld is */
 .nav-blur {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 88px;
-  z-index: 998;
-  background: rgba(38, 34, 94, 0.55);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.25s ease;
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	height: var(--nav-h);
+	z-index: 998;
+	background: rgba(38, 34, 94, 0.55);
+	-webkit-backdrop-filter: blur(14px);
+	backdrop-filter: blur(14px);
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 0.25s ease;
 }
 
 .nav-blur.visible {
-  opacity: 1;
+	opacity: 1;
 }
 
 /* LOGO LINKSBOVEN */
 .nav-logo {
-  position: fixed;
-  top: 22px;
-  left: 24px;
-  z-index: 1000;
-  display: block;
-  width: 54px;
-  color: var(--color-cream);
+	position: fixed;
+	top: 22px;
+	left: 24px;
+	z-index: 1000;
+	display: block;
+	width: 54px;
+	color: var(--color-cream);
 }
 
 .top-nav {
-  position: fixed;
-  top: 20px;
-  right: 20px;
-  z-index: 1000;
-  display: flex;
-  align-items: center;
-  gap: 12px;
+	position: fixed;
+	top: 20px;
+	right: 20px;
+	z-index: 1000;
+	display: flex;
+	align-items: center;
+	gap: 12px;
 }
 
 .nav-btn {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  border: 2px solid var(--color-primary);
-  border-radius: var(--radius);
-  padding: 0.65rem 1.45rem;
-  cursor: pointer;
-  font-family: var(--font-display);
-  font-size: 0.95rem;
-  font-weight: 900;
-  text-transform: uppercase;
-  text-decoration: none;
-  letter-spacing: 0.04em;
-  transition:
-    background-color 0.3s var(--ease-out),
-    color 0.3s var(--ease-out),
-    border-color 0.3s var(--ease-out);
+	display: flex;
+	align-items: center;
+	gap: 0.6rem;
+	border: 2px solid var(--color-primary);
+	border-radius: var(--radius);
+	padding: 0.65rem 1.45rem;
+	cursor: pointer;
+	font-family: var(--font-display);
+	font-size: 0.95rem;
+	font-weight: 900;
+	text-transform: uppercase;
+	text-decoration: none;
+	letter-spacing: 0.04em;
+	transition:
+		background-color 0.3s var(--ease-out),
+		color 0.3s var(--ease-out),
+		border-color 0.3s var(--ease-out);
 }
 
 /* Hover: geel "Let's talk" wisselt naar paars */
 .contact-btn:hover {
-  background: var(--color-primary);
-  color: var(--color-accent-light);
-  border-color: var(--color-accent-light);
+	background: var(--color-primary);
+	color: var(--color-accent-light);
+	border-color: var(--color-accent-light);
 }
 
 /* MENU BUTTON */
 .menu-btn {
-  background: var(--color-cream);
-  width: 46px;
-  height: 46px;
-  padding: 0;
-  justify-content: center;
+	background: var(--color-cream);
+	width: 46px;
+	height: 46px;
+	padding: 0;
+	justify-content: center;
 }
 
 /* Hover: beige knop wisselt naar paars, streepjes worden beige */
 .menu-btn:hover {
-  background: var(--color-primary);
+	background: var(--color-primary);
 }
 
 .menu-btn:hover .burger span {
-  background: var(--color-cream);
+	background: var(--color-cream);
 }
 
 /* CONTACT BUTTON */
 .contact-btn {
-  background: var(--color-accent-light);
-  color: var(--color-primary);
-  height: 46px;
+	background: var(--color-accent-light);
+	color: var(--color-primary);
+	height: 46px;
 }
 
 /* BURGER ICON: 2 dikke streepjes, onderste korter (rechts uitgelijnd) */
 .burger {
-  position: relative;
-  width: 28px;
-  height: 13px;
+	position: relative;
+	width: 28px;
+	height: 13px;
 }
 
 /* Beide streepjes hangen aan het midden (top/left 50% + translate), zodat de
    open-staat een nette, gecentreerde X wordt. */
 .burger span {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  height: 3px;
-  background: var(--color-primary);
-  border-radius: 3px;
-  transition:
-    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-    width 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 0.3s var(--ease-out);
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	height: 3px;
+	background: var(--color-primary);
+	border-radius: 3px;
+	transition:
+		transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+		width 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+		background-color 0.3s var(--ease-out);
 }
 
 /* gesloten: bovenste streep vol, onderste korter en rechts uitgelijnd */
 .burger span:first-child {
-  width: 28px;
-  transform: translate(-50%, -50%) translateY(-5px);
+	width: 28px;
+	transform: translate(-50%, -50%) translateY(-5px);
 }
 
 .burger span:last-child {
-  width: 17px;
-  transform: translate(-50%, -50%) translateY(5px) translateX(5.5px);
+	width: 17px;
+	transform: translate(-50%, -50%) translateY(5px) translateX(5.5px);
 }
 
 /* OPEN STATE: nette gecentreerde X */
 .menu-btn.open .burger span:first-child {
-  width: 26px;
-  transform: translate(-50%, -50%) rotate(45deg);
+	width: 26px;
+	transform: translate(-50%, -50%) rotate(45deg);
 }
 
 .menu-btn.open .burger span:last-child {
-  width: 26px;
-  transform: translate(-50%, -50%) rotate(-45deg);
+	width: 26px;
+	transform: translate(-50%, -50%) rotate(-45deg);
 }
 
 /* ========================================
@@ -305,41 +381,51 @@ ul {
    ======================================== */
 
 .nav-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100vh;
-  height: 100dvh;
-  overflow: hidden;
-  background: var(--color-primary);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 999;
-  clip-path: circle(0% at calc(100% - 60px) 60px);
-  transition: clip-path 0.8s cubic-bezier(0.7, 0, 0.3, 1);
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100vh;
+	height: 100dvh;
+	overflow: hidden;
+	background: var(--color-primary);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	z-index: 999;
+	clip-path: circle(0% at calc(100% - 60px) 60px);
+	transition:
+		clip-path 0.8s cubic-bezier(0.7, 0, 0.3, 1),
+		visibility 0s 0.8s;
+	/* Dicht = ook echt weg: zonder dit bleven de 5 menulinks en de taalknoppen
+     bereikbaar met Tab terwijl er niets te zien was. (Nav.tsx zet daarnaast
+     `inert`, voor browsers die de overlay al zichtbaar tellen.) */
+	visibility: hidden;
 }
 
 .nav-overlay::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: url(../images/logo.png);
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: contain;
-  opacity: 0.2;
-  z-index: 0;
+	content: "";
+	position: absolute;
+	inset: 0;
+	background-image: url("/images/logo.png");
+	background-repeat: no-repeat;
+	background-position: center;
+	background-size: contain;
+	opacity: 0.2;
+	z-index: 0;
 }
 
 .nav-overlay > * {
-  position: relative;
-  z-index: 1;
+	position: relative;
+	z-index: 1;
 }
 
 .nav-open .nav-overlay {
-  clip-path: circle(150% at calc(100% - 45px) 45px);
+	clip-path: circle(150% at calc(100% - 45px) 45px);
+	visibility: visible;
+	transition:
+		clip-path 0.8s cubic-bezier(0.7, 0, 0.3, 1),
+		visibility 0s;
 }
 
 /* ========================================
@@ -347,59 +433,61 @@ ul {
    ======================================== */
 
 .nav-links {
-  list-style: none;
-  text-align: center;
+	list-style: none;
+	text-align: center;
 }
 
 .nav-links li {
-  margin: 25px 0;
-  opacity: 0;
-  transform: translateY(20px);
-  transition: 0.4s;
+	margin: 25px 0;
+	opacity: 0;
+	transform: translateY(20px);
+	transition: 0.4s;
 }
 
 .nav-open .nav-links li {
-  opacity: 1;
-  transform: translateY(0);
-  transition-delay: calc(0.1s * var(--i));
+	opacity: 1;
+	transform: translateY(0);
+	transition-delay: calc(0.1s * var(--i));
 }
 
 .nav-links a {
-  display: block;
-  font-size: clamp(2rem, 8vw, 5rem);
-  font-weight: 800;
-  color: var(--color-cream);
-  text-decoration: none;
-  text-transform: uppercase;
-  font-family: var(--font-display);
-  opacity: 1;
-  transition:
-    opacity 0.3s ease,
-    color 0.3s ease;
+	display: block;
+	font-size: clamp(2rem, 8vw, 5rem);
+	font-weight: 800;
+	color: var(--color-cream);
+	text-decoration: none;
+	text-transform: uppercase;
+	font-family: var(--font-display);
+	opacity: 1;
+	transition:
+		opacity 0.3s ease,
+		color 0.3s ease;
 }
 
 .nav-links .divider {
-  display: block;
-  height: 1px;
-  background: var(--color-cream);
-  opacity: 1;
-  transition: opacity 0.3s ease;
+	display: block;
+	height: 1px;
+	background: var(--color-cream);
+	opacity: 1;
+	transition: opacity 0.3s ease;
 }
 
 /* Hover op de lijst: alles dimmen */
 .nav-links:hover a,
 .nav-links:hover .divider {
-  opacity: 0.2;
+	opacity: 0.2;
 }
 
 /* Gehovered link (inclusief zijn eigen divider erboven) helder houden */
 .nav-links a:hover {
-  opacity: 1;
-  color: var(--color-accent-light);
+	opacity: 1;
+	color: var(--color-accent-light);
 }
 
-.nav-links a:hover .divider {
-  opacity: 1;
+/* De divider staat vóór de link in dezelfde <li> (dus een sibling, geen kind).
+   De oude regel `a:hover .divider` selecteerde daardoor nooit iets. */
+.nav-links:hover li:hover .divider {
+	opacity: 1;
 }
 
 /* ========================================
@@ -407,310 +495,362 @@ ul {
    ======================================== */
 
 .lang-switcher {
-  position: absolute;
-  bottom: 2.5rem;
-  right: 2.5rem;
-  display: flex;
-  gap: 10px;
-  z-index: 1;
+	position: absolute;
+	bottom: 2.5rem;
+	right: 2.5rem;
+	display: flex;
+	gap: 10px;
+	z-index: 1;
 }
 
 .lang-btn {
-  background: none;
-  border: 2px solid rgba(250, 248, 206, 0.25);
-  border-radius: var(--radius);
-  color: rgba(250, 248, 206, 0.45);
-  font-family: var(--font-display);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  padding: 0.45rem 0.9rem;
-  cursor: pointer;
-  transition:
-    border-color 0.25s ease,
-    color 0.25s ease,
-    background-color 0.25s ease;
+	background: none;
+	border: 2px solid rgba(250, 248, 206, 0.25);
+	border-radius: var(--radius);
+	color: rgba(250, 248, 206, 0.45);
+	font-family: var(--font-display);
+	font-size: 0.72rem;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	padding: 0.45rem 0.9rem;
+	cursor: pointer;
+	transition:
+		border-color 0.25s ease,
+		color 0.25s ease,
+		background-color 0.25s ease;
 }
 
 .lang-btn:hover {
-  border-color: rgba(250, 248, 206, 0.6);
-  color: var(--color-cream);
+	border-color: rgba(250, 248, 206, 0.6);
+	color: var(--color-cream);
 }
 
 .lang-btn--active {
-  border-color: var(--color-accent-light);
-  color: var(--color-accent-light);
+	border-color: var(--color-accent-light);
+	color: var(--color-accent-light);
 }
 
 @media (max-width: 480px) {
-  .lang-switcher {
-    bottom: 1.5rem;
-    right: 1.5rem;
-    gap: 8px;
-  }
+	.lang-switcher {
+		bottom: 1.5rem;
+		right: 1.5rem;
+		gap: 8px;
+	}
 
-  .lang-btn {
-    font-size: 0.65rem;
-    padding: 0.4rem 0.7rem;
-  }
+	.lang-btn {
+		font-size: 0.65rem;
+		padding: 0.4rem 0.7rem;
+	}
 }
 
 /* ========================================
    GLOBAL SECTION BASE
    ======================================== */
 .section {
-  padding: var(--space-xl) 0;
+	padding: var(--space-xl) 0;
 }
 
 .section-header {
-  text-align: center;
-  margin-bottom: var(--space-xl);
+	text-align: center;
+	margin-bottom: var(--space-xl);
 }
 
 .section-title {
-  font-size: clamp(2rem, 5vw, 3.5rem);
-  margin-bottom: var(--space-sm);
-  letter-spacing: -0.03em;
+	font-size: clamp(2rem, 5vw, 3.5rem);
+	margin-bottom: var(--space-sm);
+	letter-spacing: -0.03em;
 }
 
 .section-subtitle {
-  font-size: 1rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  font-weight: 500;
-}
-
-/* ========================================
-   Logo Styles
-   ======================================== */
-
-.over-image-placeholder .logo-svg {
-  height: 150px;
-  width: auto;
+	font-size: 1rem;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	font-weight: 500;
 }
 
 /* ========================================
    FOOTER
    ======================================== */
 .footer {
-  background: var(--color-cream);
-  padding: var(--space-lg) 28px 0;
+	background: var(--color-cream);
+	padding: var(--space-lg) 28px 0;
 }
 
 /* Navy paneel: bovenhoeken afgerond, onderaan vierkant en vlak tegen de
    onderrand van de pagina (geen tweede blauwe strook eronder) */
 .footer-panel {
-  background: var(--color-primary);
-  border-radius: 48px 48px 0 0;
-  padding: clamp(2.5rem, 5vw, 4rem) clamp(2rem, 4.5vw, 4rem) 0.9rem;
+	background: var(--color-primary);
+	border-radius: 48px 48px 0 0;
+	padding: clamp(2.5rem, 5vw, 4rem) clamp(2rem, 4.5vw, 4rem) 0.9rem;
 }
 
 .footer-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: var(--space-lg);
-  flex-wrap: wrap;
-  margin-bottom: var(--space-lg);
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-start;
+	gap: var(--space-lg);
+	flex-wrap: wrap;
+	margin-bottom: var(--space-lg);
 }
 
 .footer-cols {
-  display: flex;
-  gap: clamp(2rem, 5vw, 4.5rem);
-  flex-wrap: wrap;
+	display: flex;
+	gap: clamp(2rem, 5vw, 4.5rem);
+	flex-wrap: wrap;
 }
 
 .footer-col h3 {
-  font-size: clamp(1.3rem, 2.2vw, 1.8rem);
-  font-weight: 900;
-  text-transform: uppercase;
-  color: var(--color-accent-light);
-  margin-bottom: 0.9rem;
+	font-size: clamp(1.3rem, 2.2vw, 1.8rem);
+	font-weight: 900;
+	text-transform: uppercase;
+	color: var(--color-accent-light);
+	margin-bottom: 0.9rem;
 }
 
 .footer-col ul {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
 }
 
 .footer-col a {
-  font-family: var(--font-display);
-  font-weight: 700;
-  text-transform: uppercase;
-  font-size: 0.95rem;
-  letter-spacing: 0.02em;
-  color: var(--color-cream);
+	font-family: var(--font-display);
+	font-weight: 700;
+	text-transform: uppercase;
+	font-size: 0.95rem;
+	letter-spacing: 0.02em;
+	color: var(--color-cream);
+	transition: color 0.25s var(--ease-out);
+}
+
+.footer-col a:hover {
+	color: var(--color-accent-light);
 }
 
 .footer-cta {
-  display: inline-flex;
-  flex-direction: column;
-  border: 3px solid var(--color-cream);
-  border-radius: 18px;
-  padding: 0.8rem 1.5rem;
-  font-family: var(--font-display);
-  font-weight: 900;
-  text-transform: uppercase;
-  font-size: clamp(1.3rem, 2vw, 1.7rem);
-  line-height: 1.1;
-  transition:
-    background-color 0.3s var(--ease-out),
-    border-color 0.3s var(--ease-out);
+	display: inline-flex;
+	flex-direction: column;
+	border: 3px solid var(--color-cream);
+	border-radius: 18px;
+	padding: 0.8rem 1.5rem;
+	font-family: var(--font-display);
+	font-weight: 900;
+	text-transform: uppercase;
+	font-size: clamp(1.3rem, 2vw, 1.7rem);
+	line-height: 1.1;
+	transition:
+		background-color 0.3s var(--ease-out),
+		border-color 0.3s var(--ease-out);
 }
 
 .footer-cta .cta-line1 {
-  color: var(--color-cream);
-  transition: color 0.3s var(--ease-out);
+	color: var(--color-cream);
+	transition: color 0.3s var(--ease-out);
 }
 
 .footer-cta .cta-line2 {
-  color: var(--color-accent-light);
-  transition: color 0.3s var(--ease-out);
+	color: var(--color-accent-light);
+	transition: color 0.3s var(--ease-out);
 }
 
 /* Hover: vult geel, tekst wordt paars */
 .footer-cta:hover {
-  background: var(--color-accent-light);
-  border-color: var(--color-accent-light);
+	background: var(--color-accent-light);
+	border-color: var(--color-accent-light);
 }
 
 .footer-cta:hover .cta-line1,
 .footer-cta:hover .cta-line2 {
-  color: var(--color-primary);
+	color: var(--color-primary);
 }
 
 .footer-wordmark {
-  display: block;
-  width: 100%;
-  height: auto;
-  color: var(--color-cream);
+	display: block;
+	width: 100%;
+	height: auto;
+	color: var(--color-cream);
 }
 
 /* Copyright-regel vlak onder het wordmerk, helemaal onderaan het paneel */
 .footer-copy {
-  margin-top: 0.4rem;
-  text-align: center;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 0.8rem;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: rgba(250, 248, 206, 0.3);
+	margin-top: 0.4rem;
+	text-align: center;
+	font-family: var(--font-display);
+	font-weight: 700;
+	font-size: 0.8rem;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	color: rgba(250, 248, 206, 0.3);
 }
 
 /* ========================================
    SCROLL REVEAL ANIMATIONS
    ======================================== */
 .fade-up {
-  opacity: 0;
-  transform: translateY(40px);
-  transition:
-    opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+	opacity: 0;
+	transform: translateY(40px);
+	transition:
+		opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+		transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .fade-up.visible {
-  opacity: 1;
-  transform: translateY(0);
+	opacity: 1;
+	transform: translateY(0);
 }
 
 .fade-in {
-  opacity: 0;
-  transform: translateY(30px);
-  transition:
-    opacity 0.6s ease,
-    transform 0.6s ease;
+	opacity: 0;
+	transform: translateY(30px);
+	transition:
+		opacity 0.6s ease,
+		transform 0.6s ease;
 }
 
 .fade-in.visible {
-  opacity: 1;
-  transform: translateY(0);
+	opacity: 1;
+	transform: translateY(0);
 }
 
 /* Stagger */
 .stagger-children > * {
-  opacity: 0;
-  transform: translateY(24px);
+	opacity: 0;
+	transform: translateY(24px);
 }
 
 .stagger-children.visible > * {
-  opacity: 1;
-  transform: translateY(0);
-  transition:
-    opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+	opacity: 1;
+	transform: translateY(0);
+	transition:
+		opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+		transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .stagger-children.visible > *:nth-child(1) {
-  transition-delay: 0.05s;
+	transition-delay: 0.05s;
 }
 .stagger-children.visible > *:nth-child(2) {
-  transition-delay: 0.15s;
+	transition-delay: 0.15s;
 }
 .stagger-children.visible > *:nth-child(3) {
-  transition-delay: 0.25s;
+	transition-delay: 0.25s;
 }
 .stagger-children.visible > *:nth-child(4) {
-  transition-delay: 0.35s;
+	transition-delay: 0.35s;
+}
+.stagger-children.visible > *:nth-child(5) {
+	transition-delay: 0.45s;
 }
 
 @media (max-width: 768px) {
-  .nav-btn {
-    padding: 0.55rem 1.2rem;
-    font-size: 0.8rem;
-  }
+	.nav-btn {
+		padding: 0.55rem 1.2rem;
+		font-size: 0.8rem;
+	}
 
-  /* Footer: 2-koloms raster zodat de CTA naast "Legaal" komt te staan.
+	/* Footer: 2-koloms raster zodat de CTA naast "Legaal" komt te staan.
      display:contents tilt de 3 kolommen uit .footer-cols het raster in, samen
      met de CTA → Pages | Links / Legaal | Let's work together. */
-  .footer-top {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: var(--space-lg) var(--space-md);
-    align-items: start;
-  }
+	.footer-top {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: var(--space-lg) var(--space-md);
+		align-items: start;
+	}
 
-  .footer-cols {
-    display: contents;
-  }
+	.footer-cols {
+		display: contents;
+	}
 
-  .footer-cta {
-    justify-self: start;
-    align-self: start;
-    font-size: clamp(0.85rem, 4vw, 1.5rem);
-    padding: 0.65rem 0.85rem;
-  }
+	.footer-cta {
+		justify-self: start;
+		align-self: start;
+		font-size: clamp(0.85rem, 4vw, 1.5rem);
+		padding: 0.65rem 0.85rem;
+	}
 }
 
 @media (max-width: 480px) {
-  .nav-logo {
-    width: 42px;
-    top: 18px;
-    left: 16px;
-  }
+	.nav-logo {
+		width: 42px;
+		top: 18px;
+		left: 16px;
+	}
 
-  .top-nav {
-    top: 16px;
-    right: 16px;
-  }
+	.top-nav {
+		top: 16px;
+		right: 16px;
+	}
 
-  .nav-btn {
-    padding: 0.45rem 0.9rem;
-    font-size: 0.74rem;
-  }
+	.nav-btn {
+		padding: 0.45rem 0.9rem;
+		font-size: 0.74rem;
+	}
 
-  .contact-btn,
-  .menu-btn {
-    height: 40px;
-  }
+	.contact-btn,
+	.menu-btn {
+		height: 40px;
+	}
 
-  .menu-btn {
-    width: 40px;
-  }
+	.menu-btn {
+		width: 40px;
+	}
 
-  .footer-panel {
-    border-radius: 28px 28px 0 0;
-  }
+	.footer-panel {
+		border-radius: 28px 28px 0 0;
+	}
+}
+
+/* ========================================
+   PRESS-FEEDBACK
+   ======================================== */
+/* Kleine indruk bij het klikken — dezelfde vormtaal, alleen tastbaarder. */
+.nav-btn:active,
+.btn:active,
+.footer-cta:active,
+.carousel-arrow:not(:disabled):active,
+.lang-btn:active {
+	transform: scale(0.97);
+}
+
+.nav-btn,
+.footer-cta,
+.lang-btn {
+	transition:
+		background-color 0.3s var(--ease-out),
+		color 0.3s var(--ease-out),
+		border-color 0.3s var(--ease-out),
+		transform 0.12s var(--ease-out);
+}
+
+/* ========================================
+   REDUCED MOTION
+   ======================================== */
+/* Bezoekers die "verminder beweging" aan hebben staan, kregen tot nu toe nog
+   steeds de volledige rise-, fade-, roll- en clip-path-animaties. Alles wat
+   puur decoratief beweegt, komt hier meteen op zijn eindtoestand. */
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
+
+	/* De onthul-animaties zetten opacity op 0 tot ze in beeld komen; zonder
+     transitie moeten ze meteen zichtbaar zijn i.p.v. onzichtbaar te blijven. */
+	.fade-up,
+	.fade-in,
+	.stagger-children > * {
+		opacity: 1 !important;
+		transform: none !important;
+	}
+
+	/* De nav-overlay blijft functioneel (clip-path schakelt gewoon direct). */
+	.nav-overlay {
+		transition: none;
+	}
 }

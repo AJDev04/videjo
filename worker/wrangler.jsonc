@@ -11,6 +11,9 @@
   // en plak het gegenereerde id hieronder.
   "kv_namespaces": [{ "binding": "PROJECTS", "id": "c6d8079241a74758aea53611b3517b6b" }],
 
+  // R2-bucket met de webexports van de projectvideo's (locatie: West-Europa).
+  "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "videjo-media" }],
+
   // Toegelaten origins voor CORS (komma-gescheiden). Zet je live site-URL erbij.
   "vars": {
     "ALLOWED_ORIGIN": "https://videjo.be,https://www.videjo.be,http://localhost:5173"

@@ -1,36 +1,93 @@
 # VIDEJO — routing voor klassieke (Apache/LiteSpeed) hosting via FTP.
-# Zorgt dat schone URL's (/about, /projecten) werken, dat de dynamische
-# projectpagina's (/projecten/:slug) door de React-app afgehandeld worden, en
-# behoudt de oude 301-redirects. (Op Cloudflare Pages/Netlify doet public/_redirects dit.)
+# Zorgt dat schone URL's (/about, /projecten, /projecten/appelmans) werken,
+# behoudt de oude 301-redirects en geeft onbekende URL's een echte 404.
+# (Op Cloudflare Pages/Netlify doet public/_redirects dit.)
+
+# Onbekende URL's: de voor-gerenderde 404-pagina, met status 404 (geen "soft
+# 404" meer waarbij elke willekeurige URL de homepage teruggaf met status 200).
+ErrorDocument 404 /404.html
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
+
+  # --- Eén domein: www.videjo.be -> https://videjo.be (301) ---
+  # Zonder dit zag Google www- en niet-www-versies als aparte kopieën.
+  # (http -> https zet je best aan via "HTTPS forceren" in het Combell-panel.)
+  RewriteCond %{HTTP_HOST} ^www\.videjo\.be$ [NC]
+  RewriteRule ^(.*)$ https://videjo.be/$1 [R=301,L]
 
   # --- Oude .html-paden -> nieuwe schone URL's (301) ---
   RewriteRule ^pages/portfolio\.html$              /projecten                 [R=301,L]
   RewriteRule ^pages/about\.html$                  /about                     [R=301,L]
   RewriteRule ^pages/drones\.html$                 /expertise?filter=drones   [R=301,L]
   RewriteRule ^pages/film\.html$                   /expertise?filter=film     [R=301,L]
-  RewriteRule ^pages/motion\.html$                 /expertise?filter=motion   [R=301,L]
+  RewriteRule ^pages/motion\.html$                 /expertise?filter=editing   [R=301,L]
   RewriteRule ^pages/privacy\.html$                /privacy                   [R=301,L]
   RewriteRule ^pages/voorwaarden\.html$            /voorwaarden               [R=301,L]
   RewriteRule ^pages/cookies\.html$                /cookies                   [R=301,L]
-  RewriteRule ^pages/portfolio/auto-shots\.html$       /projecten/auto-shots       [R=301,L]
-  RewriteRule ^pages/portfolio/cinematic-shots\.html$  /projecten/cinematic-shots  [R=301,L]
-  RewriteRule ^pages/portfolio/drone-shots\.html$      /projecten/drone-shots      [R=301,L]
-  RewriteRule ^pages/portfolio/fotografie\.html$       /projecten/fotografie       [R=301,L]
-  RewriteRule ^pages/portfolio/motion-graphics\.html$  /projecten/motion-graphics  [R=301,L]
+  # De categorie-pagina's bestaan niet meer; hun inhoud zit in de expertise-tabs.
+  RewriteRule ^pages/portfolio/auto-shots\.html$       /projecten                 [R=301,L]
+  RewriteRule ^pages/portfolio/cinematic-shots\.html$  /expertise?filter=film     [R=301,L]
+  RewriteRule ^pages/portfolio/drone-shots\.html$      /expertise?filter=drones   [R=301,L]
+  RewriteRule ^pages/portfolio/fotografie\.html$       /expertise?filter=photo    [R=301,L]
+  RewriteRule ^pages/portfolio/motion-graphics\.html$  /expertise?filter=editing   [R=301,L]
 
-  # --- Bestaande bestanden en mappen direct serveren (assets, afbeeldingen, …) ---
-  RewriteCond %{REQUEST_FILENAME} -f [OR]
-  RewriteCond %{REQUEST_FILENAME} -d
+  # ... en de tussenliggende /projecten/<categorie>-URL's ook.
+  RewriteRule ^projecten/auto-shots/?$        /projecten                 [R=301,L]
+  RewriteRule ^projecten/cinematic-shots/?$   /expertise?filter=film     [R=301,L]
+  RewriteRule ^projecten/drone-shots/?$       /expertise?filter=drones   [R=301,L]
+  RewriteRule ^projecten/fotografie/?$        /expertise?filter=photo    [R=301,L]
+  RewriteRule ^projecten/motion-graphics/?$   /expertise?filter=editing   [R=301,L]
+
+  # --- Projectpagina's staan op schijf in _projecten/ (zie hieronder); wie
+  # dat pad rechtstreeks opvraagt, gaat naar de echte URL (301). ---
+  RewriteCond %{THE_REQUEST} \s/+_projecten/([^?\s]+?)(?:\.html)?[\s?]
+  RewriteRule ^ https://videjo.be/projecten/%1 [R=301,L]
+
+  # --- /about.html -> /about en /index.html -> / (301) ---
+  # Enkel voor wat de bezoeker zelf opvroeg (THE_REQUEST), niet voor onze eigen
+  # interne herschrijvingen hieronder. Zo bestaat elke pagina maar op één URL.
+  RewriteCond %{THE_REQUEST} \s/+index\.html[\s?]
+  RewriteRule ^ https://videjo.be/ [R=301,L]
+  RewriteCond %{THE_REQUEST} \s/+((?!404\b)[^?\s]+?)\.html[\s?]
+  RewriteRule ^ https://videjo.be/%1 [R=301,L]
+
+  # --- Homepage ---
+  RewriteRule ^$ /index.html [L]
+
+  # --- Bestaande bestanden direct serveren (assets, afbeeldingen, .html, …) ---
+  RewriteCond %{REQUEST_FILENAME} -f
   RewriteRule ^ - [L]
 
-  # --- Schone URL -> bijbehorend .html-bestand (bv. /about -> about.html) ---
-  RewriteCond %{REQUEST_FILENAME}.html -f
-  RewriteRule ^(.+?)/?$ $1.html [L]
+  # --- Trailing slash weg: /about/ -> /about (301), één URL per pagina ---
+  # (niet voor echte mappen zoals /images/, anders botst dit met Apache's
+  # eigen /images -> /images/ en loopt het in een redirect-lus)
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^(.+)/$ https://videjo.be/$1 [R=301,L]
 
-  # --- Al de rest -> de app (React-Router neemt over, bv. /projecten/appelmans) ---
-  RewriteRule ^ /index.html [L]
+  # --- Projectpagina: /projecten/appelmans -> _projecten/appelmans.html ---
+  # De build zet ze in _projecten/ i.p.v. projecten/: een map "projecten" naast
+  # projecten.html laat Apache /projecten doorsturen naar /projecten/.
+  RewriteCond %{ENV:REDIRECT_STATUS} ^$
+  RewriteRule ^projecten/([^/]+)$ /_projecten/$1.html [L]
+
+  # --- Schone URL -> bijbehorend .html-bestand ---
+  # bv. /about -> about.html, /projecten -> projecten.html.
+  # Enkel bij de eerste doorgang (REDIRECT_STATUS leeg). Zonder die voorwaarde
+  # belandde /projecten/appelmans in een lus: Apache kapte REQUEST_FILENAME af
+  # tot ".../projecten", vond "projecten.html" en plakte telkens opnieuw ".html"
+  # aan de URL, tot de server opgaf met HTTP 500 op elke projectpagina.
+  RewriteCond %{ENV:REDIRECT_STATUS} ^$
+  RewriteCond %{REQUEST_FILENAME}.html -f
+  RewriteRule ^(.+)$ /$1.html [L]
+
+  # --- Project dat na de laatste build via /admin bijkwam (nog geen eigen
+  # pagina in _projecten/): de app laadt het live ---
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteRule ^_projecten/ /index.html [L]
+
+  # --- Al de rest bestaat niet: 404 (met /404.html als inhoud) ---
+  RewriteCond %{ENV:REDIRECT_STATUS} ^$
+  RewriteRule ^ - [R=404,L]
 </IfModule>

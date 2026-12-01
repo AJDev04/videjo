@@ -13,6 +13,14 @@
   overflow: hidden;
 }
 
+/* De <h1> rond het logo: geen eigen marges of regelhoogte, zodat het logo
+   exact zo staat als zonder kop. */
+.proj-landing-title {
+  margin: 0;
+  font-size: inherit;
+  line-height: 0;
+}
+
 /* Klantlogo gecentreerd (de SVG's zijn al cream-gevuld). max-height vangt de
    sterk verschillende verhoudingen op zodat geen enkel logo te hoog wordt. */
 .proj-landing-logo {

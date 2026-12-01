@@ -1,0 +1,46 @@
+{
+  "title": "Contact page: under the CONTACT / VIDEJO hero",
+  "question": "The full-screen CONTACT / VIDEJO hero stays; these sketches show the cream section right under it. Calmer than round one: one clear form, one creative twist, room for your on-set photo/video. Pick one, steer it, or re-roll.",
+  "options": [
+    {
+      "id": "ticket",
+      "kind": "assigned",
+      "label": "The ticket",
+      "kicker": "THE ROLL",
+      "lineage": "cinema ticket with tear-off stub",
+      "thesis": "One centred ticket: the form is the ticket, the stub holds your photo, mail and phones; sending it tears the stub off.",
+      "palette": ["#26225e", "#faf8ce", "#ffe066", "#df653a"],
+      "materials": ["cream ticket on cream ground", "thick navy border", "perforation with round side notches (same cut as the tab corner)"],
+      "viewport": "Under the CONTACT tab: one wide ticket centred on the page; left 2/3 the form (Film/Drones/Editing/Photo chips, name, company, email, project, send); dashed perforation; right stub with the on-set photo, info@videjo.be, both phones, socials.",
+      "risk": "On phones the stub has to stack under the form, so the ticket shape reads less strongly there.",
+      "html": ".impeccable/mocks/decision/r1/ticket.html"
+    },
+    {
+      "id": "chat",
+      "kind": "dealt",
+      "label": "The conversation",
+      "lineage": "messaging thread",
+      "thesis": "Joren & Alexandre ask, you answer: the form is laid out as a short chat, centred, with your on-set video as their first message.",
+      "palette": ["#26225e", "#faf8ce", "#ffe066", "#3974b7"],
+      "materials": ["navy speech bubbles with founder avatars", "cream answer bubbles that are the fields", "video-message bubble"],
+      "viewport": "Centred narrow column under the tab: video bubble of you two at work, then 'Waarmee kunnen we helpen?' with the four chips, 'Hoe heet je?' with name + company, 'Waar mogen we antwoorden?' with email, 'Vertel eens over je project' with message, send; last bubble: 'Liever bellen?' with both numbers and mail.",
+      "risk": "Can read gimmicky if the bubbles animate in one by one; everything is shown at once and stays a normal form.",
+      "html": ".impeccable/mocks/decision/r1/chat.html"
+    },
+    {
+      "id": "sentence",
+      "kind": "dealt",
+      "label": "Fill in the sentence",
+      "lineage": "fill-in-the-blank letter",
+      "thesis": "One big centred sentence in Proxima Wide with the fields inside it: 'Hoi VIDEJO, ik ben ___ van ___ en we zoeken [Film][Drones]…'",
+      "palette": ["#26225e", "#faf8ce", "#ffe066", "#912b61", "#3e914d"],
+      "materials": ["huge navy type on cream", "inline underlined fields", "discipline-colour chips inside the sentence"],
+      "viewport": "Under the tab: a round on-set photo of you two beside the greeting, then the sentence over 4-5 big lines with inline fields and chips, a yellow send button centred below, and one quiet row with mail, phones and socials.",
+      "risk": "Long answers in big type need care, and FR/EN each need their own sentence wording.",
+      "html": ".impeccable/mocks/decision/r1/sentence.html"
+    }
+  ],
+  "reroll": true,
+  "steer": true,
+  "buildPath": { "value": "code", "toggle": false }
+}

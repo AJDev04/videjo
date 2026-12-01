@@ -1,0 +1,519 @@
+/* Expertise-pagina — redesign.
+   Eén idee stuurt de hele pagina: de gekozen discipline zet `--accent` op de
+   wrapper, en élke sectie eronder (filterkaart, werkwijze-rail, kleurenband)
+   leest diezelfde variabele. Kiezen bovenaan hertint dus de hele pagina.
+   Kleuren komen onveranderd uit het bestaande palet in master.css. */
+
+.exp-page {
+  --accent: var(--color-film);
+}
+
+.exp-page[data-active="film"] {
+  --accent: var(--color-film);
+}
+.exp-page[data-active="drones"] {
+  --accent: var(--color-drones);
+}
+.exp-page[data-active="editing"] {
+  --accent: var(--color-editing);
+}
+.exp-page[data-active="photo"] {
+  --accent: var(--color-photography);
+}
+
+/* Gedeelde bouwstenen ------------------------------------------------------ */
+
+.exp-section-title {
+  font-family: var(--font-display);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  line-height: 0.95;
+  font-size: clamp(2rem, 4.4vw, 3.6rem);
+}
+
+/* Intro onder de navy tab -------------------------------------------------- */
+/* ==========================================================================
+   WERKWIJZE — navy sectie met een rail van vier stappen.
+   De rail en de nummers dragen de accentkleur van de gekozen discipline.
+   ========================================================================== */
+.exp-process {
+  background: var(--color-primary);
+  padding: clamp(3rem, 7vw, 6rem) clamp(36px, 6vw, 75px);
+}
+
+.exp-process-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(1rem, 4vw, 4rem);
+  align-items: end;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.exp-process-title {
+  color: var(--color-accent-light);
+  max-width: 14ch;
+  margin: 0;
+}
+
+.exp-process-text {
+  color: var(--color-cream);
+  font-weight: 500;
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  line-height: 1.55;
+  max-width: 46ch;
+}
+
+/* De stappen. Desktop = vier kolommen met een doorlopende lijn erboven;
+   mobiel = verticale lijst met een lijn erlangs. */
+.exp-steps {
+  --gap: clamp(1rem, 2vw, 2rem);
+  --dot: clamp(46px, 5vw, 62px);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: exp-step;
+}
+
+.exp-step {
+  position: relative;
+  counter-increment: exp-step;
+}
+
+/* De rail verbindt de cijfercirkels tot één doorlopende tijdlijn; hij loopt
+   over de kolom-gap heen, behalve na de laatste stap. */
+.exp-step::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--dot) / 2 - 1px);
+  left: var(--dot);
+  right: calc(var(--gap) * -1);
+  height: 2px;
+  background: rgba(250, 248, 206, 0.18);
+}
+
+.exp-step:last-child::before {
+  display: none;
+}
+
+/* Het accent zit in het VLAK, niet in de tekstkleur: accent-op-navy haalt het
+   contrast niet, cream-op-accent wel. */
+.exp-step-n {
+  display: grid;
+  place-items: center;
+  width: var(--dot);
+  height: var(--dot);
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--color-cream);
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(1.15rem, 1.8vw, 1.5rem);
+  line-height: 1;
+  transition: background-color 0.4s var(--ease-out);
+}
+
+.exp-step-n::before {
+  content: "0" counter(exp-step);
+}
+
+.exp-step-title {
+  margin: clamp(0.9rem, 1.6vw, 1.2rem) 0 0.4rem;
+  font-family: var(--font-display);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  color: var(--color-cream);
+}
+
+.exp-step-body {
+  margin: 0;
+  color: rgba(250, 248, 206, 0.62);
+  font-weight: 500;
+  font-size: clamp(0.9rem, 1.15vw, 1rem);
+  line-height: 1.5;
+}
+
+@media (max-width: 900px) {
+  .exp-process-head {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+
+  .exp-steps {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  /* Verticale tijdlijn: de rail loopt langs de cirkels, tekst ernaast. */
+  .exp-steps {
+    --dot: clamp(42px, 12vw, 52px);
+  }
+
+  .exp-step {
+    padding: 0 0 clamp(1.5rem, 4vw, 2rem)
+      calc(var(--dot) + clamp(0.9rem, 3vw, 1.4rem));
+    min-height: var(--dot);
+  }
+
+  .exp-step:last-child {
+    padding-bottom: 0;
+  }
+
+  .exp-step::before {
+    top: var(--dot);
+    bottom: 0;
+    left: calc(var(--dot) / 2 - 1px);
+    right: auto;
+    width: 2px;
+    height: auto;
+  }
+
+  .exp-step-n {
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+
+  .exp-step-title {
+    margin-top: 0;
+  }
+}
+
+/* ==========================================================================
+   ALLES ONDER ÉÉN DAK — cream sectie. De vier disciplines als één doorlopende
+   band; het gekozen segment krijgt meer ruimte, zodat de band de keuze
+   bovenaan de pagina weerspiegelt.
+   ========================================================================== */
+.exp-together {
+  background: var(--color-cream);
+  padding: clamp(3rem, 7vw, 6rem) clamp(36px, 6vw, 75px)
+    clamp(3.5rem, 8vw, 7rem);
+}
+
+.exp-together-title {
+  color: var(--color-primary);
+  max-width: 16ch;
+  margin-bottom: clamp(1rem, 2vw, 1.5rem);
+}
+
+.exp-together-text {
+  color: rgba(38, 34, 94, 0.72);
+  font-weight: 500;
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  line-height: 1.6;
+  max-width: 62ch;
+  margin: 0 0 clamp(2rem, 4vw, 3rem);
+}
+
+/* De band: vier segmenten die samen één afgeronde balk vormen. */
+.exp-band {
+  display: flex;
+  width: 100%;
+  height: clamp(96px, 14vw, 168px);
+  border-radius: clamp(16px, 2vw, 28px);
+  overflow: hidden;
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.exp-band-seg {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: flex-end;
+  padding: clamp(0.7rem, 1.4vw, 1.1rem);
+  border: none;
+  color: var(--color-cream);
+  font-family: var(--font-display);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: clamp(1.18rem, 1.8vw, 1.6rem);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    flex-grow 0.5s var(--ease-out),
+    filter 0.25s var(--ease-out);
+}
+
+.exp-band-seg:hover {
+  filter: brightness(1.12);
+}
+
+/* De band knipt af (overflow:hidden), dus de focusring moet naar binnen. */
+.exp-band-seg:focus-visible {
+  outline: 3px solid var(--color-cream);
+  outline-offset: -7px;
+}
+
+/* Het segment van de gekozen discipline neemt meer breedte in. */
+.exp-band-seg[data-on="true"] {
+  flex-grow: 2.4;
+}
+
+.exp-band-seg span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.exp-band-film {
+  background: var(--color-film);
+}
+.exp-band-drones {
+  background: var(--color-drones);
+}
+.exp-band-editing {
+  background: var(--color-editing);
+}
+.exp-band-photo {
+  background: var(--color-photography);
+}
+
+/* Slot-CTA: dezelfde geel/navy-knop als elders op de site. */
+/* Padding en randdikte in em, zodat ze meeschalen met de knopgrootte;
+   max(2px, …) houdt de rand zichtbaar op de kleinste maat. */
+.exp-cta {
+  display: inline-flex;
+  align-items: center;
+  background: var(--color-accent-light);
+  color: var(--color-primary);
+  border: max(2px, 0.16em) solid var(--color-primary);
+  border-radius: var(--radius);
+  padding: 0.62em 1.45em;
+  font-family: var(--font-display);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: clamp(0.95rem, 1.3vw, 1.1rem);
+  transition:
+    background-color 0.3s var(--ease-out),
+    color 0.3s var(--ease-out),
+    border-color 0.3s var(--ease-out),
+    transform 0.12s var(--ease-out);
+}
+
+.exp-cta:hover {
+  background: var(--color-primary);
+  color: var(--color-accent-light);
+  border-color: var(--color-accent-light);
+}
+
+.exp-cta:active {
+  transform: scale(0.97);
+}
+
+@media (max-width: 640px) {
+  /* Onder deze breedte worden vier segmenten onleesbaar smal; twee rijen van
+     twee houdt de labels leesbaar. */
+  .exp-band {
+    flex-wrap: wrap;
+    height: auto;
+  }
+
+  .exp-band-seg {
+    flex: 1 0 50%;
+    height: clamp(84px, 26vw, 120px);
+  }
+
+  .exp-band-seg[data-on="true"] {
+    flex-grow: 1;
+  }
+}
+
+
+/* ==========================================================================
+   VEELGESTELDE VRAGEN — navy sectie. Titel links (blijft staan terwijl je
+   door de vragen scrolt), de vragen rechts als lijst met haarlijnen. Het
+   plus-icoon draagt de accentkleur van de gekozen discipline, net als de
+   cijfers in de werkwijze-rail.
+   ========================================================================== */
+.exp-faq {
+  --faq-icon: clamp(36px, 3.4vw, 44px);
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: start;
+  background: var(--color-primary);
+  padding: clamp(3rem, 7vw, 6rem) clamp(36px, 6vw, 75px);
+}
+
+.exp-faq-head {
+  position: sticky;
+  top: calc(var(--nav-h) + 2rem);
+}
+
+.exp-faq-title {
+  color: var(--color-accent-light);
+  max-width: 12ch;
+  margin: 0 0 clamp(1rem, 2vw, 1.5rem);
+}
+
+.exp-faq-text {
+  color: rgba(250, 248, 206, 0.72);
+  font-weight: 500;
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  line-height: 1.55;
+  max-width: 32ch;
+  margin: 0 0 clamp(1.25rem, 2.5vw, 1.75rem);
+}
+
+/* Tekstlink met pijl; gele onderlijn haalt op navy ruim het contrast. */
+.exp-faq-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(0.9rem, 1.2vw, 1rem);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-cream);
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent-light);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.35em;
+}
+
+.exp-faq-link svg {
+  width: 1.15em;
+  height: 1.15em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.35s var(--ease-out);
+}
+
+.exp-faq-link:hover svg {
+  transform: translateX(4px);
+}
+
+.exp-faq-list {
+  border-top: 1px solid rgba(250, 248, 206, 0.18);
+}
+
+.exp-faq-item {
+  border-bottom: 1px solid rgba(250, 248, 206, 0.18);
+}
+
+.exp-faq-item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: clamp(1.1rem, 2vw, 1.5rem) 0;
+  list-style: none;
+  cursor: pointer;
+}
+
+.exp-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.exp-faq-item summary:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.exp-faq-q {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--color-cream);
+  text-wrap: balance;
+  transition: color 0.25s var(--ease-out);
+}
+
+.exp-faq-item summary:hover .exp-faq-q {
+  color: var(--color-accent-light);
+}
+
+/* Accent in het vlak, cream erop: zelfde regel als de werkwijze-cijfers. */
+.exp-faq-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: var(--faq-icon);
+  height: var(--faq-icon);
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--color-cream);
+  transition:
+    background-color 0.4s var(--ease-out),
+    transform 0.35s var(--ease-out);
+}
+
+.exp-faq-icon svg {
+  width: 46%;
+  height: 46%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+
+/* Open: het plusje draait tot een kruisje. */
+.exp-faq-item[open] .exp-faq-icon {
+  transform: rotate(45deg);
+}
+
+.exp-faq-a {
+  margin: 0;
+  padding: 0 calc(var(--faq-icon) + 1.5rem) clamp(1.25rem, 2.4vw, 1.75rem) 0;
+  color: rgba(250, 248, 206, 0.72);
+  font-weight: 500;
+  font-size: clamp(0.98rem, 1.2vw, 1.08rem);
+  line-height: 1.6;
+  max-width: 62ch;
+}
+
+/* Openen/sluiten glijdt, waar de browser hoogte naar `auto` kan animeren.
+   Elders klapt het gewoon open: zelfde inhoud, geen beweging. */
+@supports (interpolate-size: allow-keywords) {
+  .exp-faq {
+    interpolate-size: allow-keywords;
+  }
+
+  .exp-faq-item::details-content {
+    block-size: 0;
+    overflow: hidden;
+    transition:
+      block-size 0.45s var(--ease-out),
+      content-visibility 0.45s allow-discrete;
+  }
+
+  .exp-faq-item[open]::details-content {
+    block-size: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .exp-faq-item::details-content,
+  .exp-faq-icon {
+    transition: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .exp-faq {
+    grid-template-columns: 1fr;
+  }
+
+  .exp-faq-head {
+    position: static;
+  }
+
+  .exp-faq-a {
+    padding-right: 0;
+  }
+}

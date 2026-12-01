@@ -1,7 +1,11 @@
 /* ===== HERO ===== */
 .hero {
 	position: relative;
+	/* svh houdt rekening met de mobiele adresbalk — dezelfde maat die BrandHero
+	   en ProjectLanding al gebruiken. Met 100vh sprong de hero op gsm mee met
+	   het in-/uitschuiven van die balk. */
 	min-height: 100vh;
+	min-height: 100svh;
 	display: flex;
 	align-items: center;
 	justify-content: center;
@@ -337,8 +341,8 @@
 	background: var(--color-drones);
 }
 
-.tile-motion {
-	background: var(--color-motion);
+.tile-editing {
+	background: var(--color-editing);
 }
 
 .tile-photo {
@@ -462,6 +466,87 @@
 }
 
 /* ========================================
+   Intro — wie we zijn en waar (tussen Expertise en Klanten)
+   Crème vlak tussen de twee navy panelen. Titel en tekst in twee kolommen,
+   zelfde typografie als de sectietitels op /expertise.
+   ======================================== */
+
+.intro {
+	background: var(--color-cream);
+	display: grid;
+	grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+	gap: clamp(1.25rem, 5vw, 5rem);
+	align-items: start;
+	padding: clamp(1rem, 3vw, 2.5rem) clamp(36px, 6vw, 75px) clamp(3rem, 6vw, 5rem);
+}
+
+.intro-title {
+	font-weight: 900;
+	text-transform: uppercase;
+	letter-spacing: -0.01em;
+	line-height: 0.95;
+	font-size: clamp(2rem, 4.4vw, 3.6rem);
+	color: var(--color-primary);
+	max-width: 13ch;
+	text-wrap: balance;
+}
+
+.intro-text {
+	font-weight: 500;
+	font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+	line-height: 1.6;
+	color: rgba(38, 34, 94, 0.8);
+	max-width: 60ch;
+	margin-bottom: clamp(1.25rem, 2.5vw, 1.75rem);
+}
+
+/* Tekstlink met pijl: de pijl schuift mee bij hover. Onderlijn in navy, zodat
+   hij op crème leesbaar blijft (geel haalt het contrast daar niet). */
+.intro-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.55em;
+	font-family: var(--font-display);
+	font-weight: 900;
+	font-size: clamp(0.9rem, 1.2vw, 1rem);
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: var(--color-primary);
+	text-decoration: underline;
+	text-decoration-thickness: 2px;
+	text-underline-offset: 0.35em;
+}
+
+.intro-link svg {
+	width: 1.15em;
+	height: 1.15em;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 2.5;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	transition: transform 0.35s var(--ease-out);
+}
+
+.intro-link:hover svg {
+	transform: translateX(4px);
+}
+
+@media (max-width: 900px) {
+	.intro {
+		grid-template-columns: 1fr;
+	}
+}
+
+/* "VIDEOPRODUCTIE" is één lang woord: op een gsm schaalt de titel mee met de
+   schermbreedte, zodat het ook op 320px binnen de kolom blijft. */
+@media (max-width: 600px) {
+	.intro-title {
+		font-size: clamp(1.4rem, 7.5vw, 2rem);
+	}
+}
+
+/* ========================================
    Klanten
    ======================================== */
 
@@ -569,188 +654,8 @@
 }
 
 /* ========================================
-   CONTACT
+   KNOPPEN
    ======================================== */
-.contact {
-	background-color: #0a0916;
-	color: var(--color-cream);
-	position: relative;
-	overflow: hidden;
-}
-
-.contact::before {
-	content: "";
-	position: absolute;
-	bottom: -100px;
-	left: -100px;
-	width: 500px;
-	height: 500px;
-	background: radial-gradient(
-		circle,
-		rgba(223, 101, 58, 0.08) 0%,
-		transparent 65%
-	);
-	pointer-events: none;
-}
-
-.contact-grid {
-	display: grid;
-	grid-template-columns: 1fr 1fr;
-	gap: var(--space-xl);
-	align-items: start;
-	position: relative;
-	z-index: 1;
-}
-
-.contact-info .section-title {
-	text-align: left;
-	margin-bottom: var(--space-md);
-	color: var(--color-cream);
-	font-size: clamp(1.6rem, 4vw, 2.4rem);
-}
-
-.contact-text {
-	color: rgba(250, 248, 206, 0.45);
-	margin-bottom: var(--space-lg);
-	line-height: 1.8;
-	font-size: 0.95rem;
-}
-
-.contact-details {
-	display: flex;
-	flex-direction: column;
-	gap: 1rem;
-	margin-bottom: var(--space-lg);
-}
-
-.contact-link {
-	display: inline-flex;
-	align-items: center;
-	gap: 1rem;
-	font-weight: 500;
-	font-size: 0.95rem;
-	color: rgba(250, 248, 206, 0.65);
-	transition: color 0.3s ease;
-}
-
-.contact-link:hover {
-	color: var(--color-cream);
-}
-
-.contact-link svg {
-	width: 20px;
-	height: 20px;
-	fill: none;
-	stroke: currentColor;
-	stroke-width: 1.5;
-	stroke-linecap: round;
-	stroke-linejoin: round;
-	opacity: 0.6;
-}
-
-.contact-social {
-	display: flex;
-	gap: 0.75rem;
-}
-
-.social-link {
-	width: 42px;
-	height: 42px;
-	border-radius: 50%;
-	border: 1px solid rgba(250, 248, 206, 0.12);
-	background: transparent;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	transition: all 0.3s ease;
-}
-
-.instalink:hover {
-	border-color: var(--color-motion);
-	background: var(--color-primary);
-	transform: translateY(-2px);
-}
-
-.linkedlink:hover {
-	border-color: var(--color-drones);
-	background: var(--color-primary);
-	transform: translateY(-2px);
-}
-
-.social-link svg {
-	width: 18px;
-	height: 18px;
-	fill: none;
-	stroke: rgba(250, 248, 206, 0.5);
-	stroke-width: 1.5;
-	stroke-linecap: round;
-	stroke-linejoin: round;
-	transition: stroke 0.3s ease;
-}
-
-.social-link:hover svg {
-	stroke: var(--color-cream);
-}
-
-/* Form */
-.contact-form-wrapper {
-	background: rgba(250, 248, 206, 0.03);
-	border: 1px solid rgba(250, 248, 206, 0.07);
-	border-radius: 24px;
-	padding: 3rem;
-}
-
-.contact-form {
-	display: flex;
-	flex-direction: column;
-	gap: 1.5rem;
-}
-
-.form-group {
-	display: flex;
-	flex-direction: column;
-	gap: 0.5rem;
-}
-
-.form-group label {
-	font-weight: 500;
-	font-size: 0.78rem;
-	text-transform: uppercase;
-	letter-spacing: 0.1em;
-	color: rgba(250, 248, 206, 0.4);
-}
-
-.form-group input,
-.form-group textarea {
-	padding: 1rem 1.25rem;
-	border: 1px solid rgba(250, 248, 206, 0.1);
-	border-radius: 12px;
-	font-family: var(--font-main);
-	font-size: 0.95rem;
-	background: rgba(250, 248, 206, 0.04);
-	color: var(--color-cream);
-	transition:
-		border-color 0.3s ease,
-		background 0.3s ease;
-}
-
-.form-group input::placeholder,
-.form-group textarea::placeholder {
-	color: rgba(250, 248, 206, 0.2);
-}
-
-.form-group input:focus,
-.form-group textarea:focus {
-	outline: none;
-	border-color: rgba(250, 248, 206, 0.25);
-	background: rgba(250, 248, 206, 0.06);
-}
-
-.form-group textarea {
-	resize: vertical;
-	min-height: 130px;
-}
-
 .btn {
 	display: inline-flex;
 	align-items: center;
@@ -804,8 +709,6 @@
    RESPONSIVE
    ======================================== */
 @media (max-width: 992px) {
-	.over-grid,
-	.contact-grid,
 	.projects-panel,
 	.expertise-panel {
 		grid-template-columns: 1fr;
@@ -887,17 +790,6 @@
 		width: 100%;
 	}
 
-	.over-visual {
-		order: -1;
-	}
-
-	.over-image-placeholder {
-		max-width: 300px;
-	}
-
-	.services-grid {
-		grid-template-columns: 1fr;
-	}
 }
 
 @media (max-width: 768px) {
@@ -913,22 +805,6 @@
 		padding: var(--space-lg) 0;
 	}
 
-	.portfolio-grid {
-		grid-template-columns: 1fr;
-		gap: 1.5px;
-	}
-
-	.portfolio-item.portfolio-large {
-		grid-column: span 1;
-	}
-
-	.over-values {
-		grid-template-columns: 1fr;
-	}
-
-	.service-card {
-		padding: 2rem;
-	}
 }
 
 @media (max-width: 480px) {
@@ -939,11 +815,4 @@
 		--space-2xl: 5rem;
 	}
 
-	.section {
-		padding: var(--space-2xl) 0;
-	}
-
-	.contact-form-wrapper {
-		padding: 1.75rem;
-	}
 }

@@ -8,6 +8,7 @@ import {
   login,
   logout,
   updateProject,
+  uploadVideo,
 } from "../lib/api";
 import { sortProjects, type AdminProject, type LocalizedText } from "../lib/projects";
 import { LANGS, LANG_LABELS, type Lang } from "../lib/lang";
@@ -21,8 +22,22 @@ const blankDraft = (order: number): AdminProject => ({
   logo: "",
   name: emptyTri(),
   videos: [],
+  originals: [],
   info: emptyTri(),
 });
+
+/** Zelfde lengte als `videos`, zodat elke rij z'n eigen origineel-veld heeft. */
+const alignedOriginals = (p: AdminProject): string[] =>
+  p.videos.map((_, i) => p.originals?.[i] ?? "");
+
+const formatMB = (bytes: number) => `${Math.round(bytes / (1024 * 1024))} MB`;
+
+interface UploadState {
+  progress: number;
+  name: string;
+  size: number;
+  error?: string;
+}
 
 /** Losse transform voor het slug-veld; de worker maakt het finaal schoon. */
 const looseSlug = (s: string) => s.toLowerCase().replace(/[^a-z0-9-]+/g, "-");
@@ -52,6 +67,9 @@ export const Component = () => {
   const [langTab, setLangTab] = useState<Lang>("nl");
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
+  // Lopende uploads per video-rij (index).
+  const [uploads, setUploads] = useState<Record<number, UploadState>>({});
+  const uploading = Object.values(uploads).some((u) => !u.error && u.progress < 1);
 
   const refresh = async () => {
     try {
@@ -97,6 +115,7 @@ export const Component = () => {
   const startNew = () => {
     const nextOrder = projects.reduce((m, p) => Math.max(m, p.order), 0) + 1;
     setDraft(blankDraft(nextOrder));
+    setUploads({});
     setEditingSlug(null);
     setSlugTouched(false);
     setLangTab("nl");
@@ -104,7 +123,14 @@ export const Component = () => {
   };
 
   const startEdit = (p: AdminProject) => {
-    setDraft({ ...p, name: { ...p.name }, info: { ...p.info }, videos: [...p.videos] });
+    setDraft({
+      ...p,
+      name: { ...p.name },
+      info: { ...p.info },
+      videos: [...p.videos],
+      originals: alignedOriginals(p),
+    });
+    setUploads({});
     setEditingSlug(p.slug);
     setSlugTouched(true);
     setLangTab("nl");
@@ -139,9 +165,43 @@ export const Component = () => {
       videos[i] = value;
       return { ...d, videos };
     });
-  const addVideo = () => setDraft((d) => (d ? { ...d, videos: [...d.videos, ""] } : d));
+  const setOriginal = (i: number, value: string) =>
+    setDraft((d) => {
+      if (!d) return d;
+      const originals = alignedOriginals(d);
+      originals[i] = value;
+      return { ...d, originals };
+    });
+  const addVideo = () =>
+    setDraft((d) =>
+      d ? { ...d, videos: [...d.videos, ""], originals: [...alignedOriginals(d), ""] } : d,
+    );
   const removeVideo = (i: number) =>
-    setDraft((d) => (d ? { ...d, videos: d.videos.filter((_, j) => j !== i) } : d));
+    setDraft((d) =>
+      d
+        ? {
+            ...d,
+            videos: d.videos.filter((_, j) => j !== i),
+            originals: alignedOriginals(d).filter((_, j) => j !== i),
+          }
+        : d,
+    );
+
+  const onOriginalFile = async (i: number, file: File | undefined) => {
+    if (!file) return;
+    const base: UploadState = { progress: 0, name: file.name, size: file.size };
+    setUploads((u) => ({ ...u, [i]: base }));
+    try {
+      const url = await uploadVideo(file, (progress) =>
+        setUploads((u) => ({ ...u, [i]: { ...base, progress } })),
+      );
+      setOriginal(i, url);
+      setUploads((u) => ({ ...u, [i]: { ...base, progress: 1 } }));
+    } catch (err) {
+      const error = err instanceof Error ? err.message : "Upload mislukt";
+      setUploads((u) => ({ ...u, [i]: { ...base, error } }));
+    }
+  };
 
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -152,7 +212,9 @@ export const Component = () => {
       ...draft,
       slug: looseSlug(draft.slug || draft.name.nl),
       order: Number(draft.order) || 0,
-      videos: draft.videos.map((v) => v.trim()).filter(Boolean),
+      // Lege rijen filtert de worker weg (samen met hun origineel-veld).
+      videos: draft.videos.map((v) => v.trim()),
+      originals: alignedOriginals(draft).map((v) => v.trim()),
     };
     try {
       if (!payload.name.nl.trim()) throw new Error("Titel (NL) is verplicht");
@@ -311,25 +373,84 @@ export const Component = () => {
 
                 {/* Video's */}
                 <div className="adm-field">
-                  <span>Video-URL's (YouTube, Vimeo of mp4)</span>
-                  {draft.videos.map((v, i) => (
-                    <div className="adm-video-row" key={i}>
-                      <input
-                        type="url"
-                        value={v}
-                        placeholder="https://…"
-                        onChange={(e) => setVideo(i, e.target.value)}
-                      />
-                      <button
-                        type="button"
-                        className="adm-mini adm-danger"
-                        onClick={() => removeVideo(i)}
-                        aria-label="Verwijder video"
-                      >
-                        ×
-                      </button>
-                    </div>
-                  ))}
+                  <span>Video's (Cloudflare Stream, YouTube, Vimeo of mp4)</span>
+                  <p className="adm-hint">
+                    Optioneel per video: het <strong>origineel</strong> in hoge kwaliteit. Dat
+                    toont de site op desktop; op gsm en bij een trage verbinding blijft de
+                    Stream-versie spelen. Exporteer het als H.264 MP4, 1080p, ±20 Mbps, met
+                    “fast start” aan.
+                  </p>
+                  {draft.videos.map((v, i) => {
+                    const up = uploads[i];
+                    const busy = !!up && !up.error && up.progress < 1;
+                    return (
+                      <div className="adm-video" key={i}>
+                        <div className="adm-video-row">
+                          <input
+                            type="url"
+                            value={v}
+                            placeholder="Stream-, YouTube- of Vimeo-link"
+                            aria-label={`Video ${i + 1}`}
+                            onChange={(e) => setVideo(i, e.target.value)}
+                          />
+                          <button
+                            type="button"
+                            className="adm-mini adm-danger"
+                            onClick={() => {
+                              removeVideo(i);
+                              setUploads({});
+                            }}
+                            disabled={uploading}
+                            aria-label={`Verwijder video ${i + 1}`}
+                          >
+                            ×
+                          </button>
+                        </div>
+                        <div className="adm-video-row adm-original-row">
+                          <input
+                            type="url"
+                            value={draft.originals?.[i] ?? ""}
+                            placeholder="Origineel (optioneel) — upload of plak een link"
+                            aria-label={`Origineel van video ${i + 1}`}
+                            onChange={(e) => setOriginal(i, e.target.value)}
+                            disabled={busy}
+                          />
+                          <label className={`adm-mini adm-upload${busy ? " is-busy" : ""}`}>
+                            {busy ? "Bezig…" : "Upload"}
+                            <input
+                              type="file"
+                              accept="video/mp4,video/quicktime,video/*"
+                              disabled={busy}
+                              onChange={(e) => {
+                                void onOriginalFile(i, e.target.files?.[0]);
+                                e.target.value = "";
+                              }}
+                            />
+                          </label>
+                        </div>
+                        {up && (
+                          <div className="adm-upload-status" role="status">
+                            {up.error ? (
+                              <span className="adm-error">
+                                Upload van {up.name} mislukt: {up.error}
+                              </span>
+                            ) : (
+                              <>
+                                <div className="adm-progress">
+                                  <i style={{ width: `${Math.round(up.progress * 100)}%` }} />
+                                </div>
+                                <span>
+                                  {up.progress < 1
+                                    ? `${up.name} · ${Math.round(up.progress * 100)}% van ${formatMB(up.size)}`
+                                    : `${up.name} geüpload — vergeet niet op te slaan`}
+                                </span>
+                              </>
+                            )}
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
                   <button type="button" className="adm-mini" onClick={addVideo}>
                     + Video toevoegen
                   </button>
@@ -360,8 +481,8 @@ export const Component = () => {
                 {saveError && <p className="adm-error">{saveError}</p>}
 
                 <div className="adm-actions">
-                  <button className="adm-btn" type="submit" disabled={saving}>
-                    {saving ? "Opslaan…" : "Opslaan"}
+                  <button className="adm-btn" type="submit" disabled={saving || uploading}>
+                    {saving ? "Opslaan…" : uploading ? "Upload bezig…" : "Opslaan"}
                   </button>
                   <button
                     className="adm-btn adm-ghost"

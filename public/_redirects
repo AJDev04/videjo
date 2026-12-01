@@ -3,17 +3,28 @@
 /pages/about.html                     /about                     301
 /pages/drones.html                    /expertise?filter=drones   301
 /pages/film.html                      /expertise?filter=film     301
-/pages/motion.html                    /expertise?filter=motion   301
+/pages/motion.html                    /expertise?filter=editing   301
 /pages/privacy.html                   /privacy                   301
 /pages/voorwaarden.html               /voorwaarden               301
 /pages/cookies.html                   /cookies                   301
-/pages/portfolio/auto-shots.html      /projecten/auto-shots      301
-/pages/portfolio/cinematic-shots.html /projecten/cinematic-shots 301
-/pages/portfolio/drone-shots.html     /projecten/drone-shots     301
-/pages/portfolio/fotografie.html      /projecten/fotografie      301
-/pages/portfolio/motion-graphics.html /projecten/motion-graphics 301
+
+# De categorie-pagina's (auto-shots, cinematic-shots, …) bestaan niet meer; hun
+# inhoud zit nu in de expertise-tabs. Zowel de oude .html-paden als de
+# tussenliggende /projecten/<categorie>-URL's gaan daar met een 301 naartoe,
+# zodat geïndexeerde links niet op een lege projectpagina uitkomen.
+/pages/portfolio/auto-shots.html      /projecten                 301
+/pages/portfolio/cinematic-shots.html /expertise?filter=film     301
+/pages/portfolio/drone-shots.html     /expertise?filter=drones   301
+/pages/portfolio/fotografie.html      /expertise?filter=photo    301
+/pages/portfolio/motion-graphics.html /expertise?filter=editing   301
+
+/projecten/auto-shots                 /projecten                 301
+/projecten/cinematic-shots            /expertise?filter=film     301
+/projecten/drone-shots                /expertise?filter=drones   301
+/projecten/fotografie                 /expertise?filter=photo    301
+/projecten/motion-graphics            /expertise?filter=editing   301
 
 # SPA-fallback voor de dynamische projectpagina's (/projecten/:slug). Die worden
-# niet voor-gerenderd; bestaande .html-bestanden (auto-shots, …) en assets worden
-# eerst statisch geserveerd, onbekende /projecten/-paden vallen terug op de app.
+# niet voor-gerenderd; bestaande bestanden en assets worden eerst statisch
+# geserveerd, onbekende /projecten/-paden vallen terug op de app.
 /projecten/*                          /index.html                200

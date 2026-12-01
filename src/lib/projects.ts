@@ -21,8 +21,26 @@ export interface AdminProject {
   logo: string;
   name: LocalizedText;
   videos: string[];
+  /**
+   * Per video (zelfde index als `videos`) de URL van de webexport in R2, of "".
+   * Optioneel: oudere projecten hebben het veld niet.
+   */
+  originals?: string[];
   info: LocalizedText;
 }
+
+/** Eén video zoals de player 'm nodig heeft: de gewone URL + eventueel het origineel. */
+export interface ProjectVideo {
+  url: string;
+  original?: string;
+}
+
+/** Koppelt `videos` en `originals` per index aan elkaar. */
+export const projectVideos = (p: AdminProject): ProjectVideo[] =>
+  p.videos.map((url, i) => {
+    const original = p.originals?.[i]?.trim();
+    return original ? { url, original } : { url };
+  });
 
 const tri = (s: string): LocalizedText => ({ nl: s, fr: s, en: s });
 

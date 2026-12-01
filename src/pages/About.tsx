@@ -2,16 +2,29 @@ import Seo from "../components/Seo";
 import BrandHero from "../components/BrandHero";
 import TabSection from "../components/TabSection";
 import { useT } from "../lib/i18n";
+import {
+  FOUNDERS as FOUNDER_SEO,
+  breadcrumbJsonLd,
+  personJsonLd,
+  webPageJsonLd,
+} from "../lib/seo";
 import aboutCss from "../../css/about.css?inline";
 
+const TITLE = "Over VIDEJO | Joren Frederickx & Alexandre Rutkowski";
+const DESCRIPTION =
+  "Maak kennis met Joren Frederickx en Alexandre Rutkowski, de oprichters van VIDEJO: videomakers uit Dilbeek met een passie voor film, drones en storytelling.";
+
 // Naam/foto/layout van de oprichters zijn taal-onafhankelijk; de bio-tekst
-// (lead/body) komt vertaald uit i18n (gekoppeld op index). Foto's (tijdelijk) op
-// Cloudflare Images; bij een laadfout valt een navy placeholder in (onError).
-const CF_IMAGES = "https://imagedelivery.net/VikWnsttIHX_i1Cykp4eeA";
-const FOUNDER_META = [
-  { name: "Joren", photo: `${CF_IMAGES}/638e1a0a-f519-4925-7010-785e149d2000/public`, reverse: false },
-  { name: "Alexandre", photo: `${CF_IMAGES}/a9d9e459-5811-43ac-2605-4f97a8a2df00/public`, reverse: true },
-];
+// (lead/body) komt vertaald uit i18n (gekoppeld op index). De portretten staan
+// lokaal in /public (de Cloudflare Images-variant leverde maar ~430px breed op,
+// te weinig voor een scherm met hoge pixeldichtheid); bij een laadfout valt een
+// navy placeholder in (onError).
+const FOUNDER_META = FOUNDER_SEO.map((f, i) => ({
+  name: f.first,
+  photo: f.photo,
+  alt: f.alt,
+  reverse: i % 2 === 1,
+}));
 
 export const Component = () => {
   const t = useT();
@@ -19,18 +32,24 @@ export const Component = () => {
   return (
   <>
     <Seo
-      title="Over Ons | VIDEJO — Joren & Alexandre"
-      description="Leer VIDEJO kennen: Joren Frederickx en Alexandre Rutkowski, twee jonge Belgische creatievelingen gepassioneerd door videografie, drone en storytelling."
+      title={TITLE}
+      description={DESCRIPTION}
       canonical="https://videjo.be/about"
       og={{
-        title: "Over Ons | VIDEJO — Joren & Alexandre",
+        title: "Over VIDEJO | Joren & Alexandre",
         description:
-          "Maak kennis met de mensen achter VIDEJO: twee gepassioneerde videomakers uit België.",
+          "Maak kennis met de mensen achter VIDEJO: twee videomakers uit Dilbeek.",
         type: "website",
         url: "https://videjo.be/about",
-        image: "https://videjo.be/images/og-image.jpg",
         locale: "nl_BE",
       }}
+      jsonLd={[
+        webPageJsonLd("AboutPage", "/about", TITLE, DESCRIPTION, {
+          mainEntity: { "@id": "https://videjo.be/#organization" },
+        }),
+        ...personJsonLd(),
+        breadcrumbJsonLd([{ name: "Over ons", path: "/about" }]),
+      ]}
       pageCss={aboutCss}
     />
 
@@ -48,7 +67,11 @@ export const Component = () => {
               <div className="founder-photo">
                 <img
                   src={f.photo}
-                  alt={f.name}
+                  alt={f.alt}
+                  width="600"
+                  height="750"
+                  loading="lazy"
+                  decoding="async"
                   onError={(e) => {
                     const el = e.currentTarget;
                     el.onerror = null;

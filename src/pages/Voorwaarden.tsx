@@ -17,9 +17,9 @@ export const Component = () => (
 
     <div className="page-wrapper">
       <div className="page-header">
-        <p className="label">Juridisch — Contractuele voorwaarden</p>
+        <p className="label">Juridisch · Contractuele voorwaarden</p>
         <h1>Algemene Voorwaarden</h1>
-        <p className="last-updated">Versie 1.0 — mei 2026</p>
+        <p className="last-updated">Versie 1.0 · mei 2026</p>
       </div>
 
       <div className="intro-block">
@@ -47,7 +47,7 @@ export const Component = () => (
       </div>
 
       <div className="section" id="art1">
-        <h2>01 — Definities</h2>
+        <h2>01. Definities</h2>
         <ul>
           <li><strong>VIDEJO:</strong> de vennootschap van Joren Frederickx en Alexandre Rutkowski, gevestigd te Dilbeek (1700), België. BTW-nummer: BE1037894456.</li>
           <li><strong>Opdrachtgever:</strong> elke natuurlijke of rechtspersoon die een overeenkomst aangaat met VIDEJO.</li>
@@ -57,7 +57,7 @@ export const Component = () => (
       </div>
 
       <div className="section" id="art2">
-        <h2>02 — Toepasselijkheid</h2>
+        <h2>02. Toepasselijkheid</h2>
         <p>
           Deze voorwaarden zijn van toepassing op alle aanbiedingen, offertes,
           overeenkomsten en leveringen van VIDEJO, tenzij uitdrukkelijk
@@ -68,7 +68,7 @@ export const Component = () => (
       </div>
 
       <div className="section" id="art3">
-        <h2>03 — Offertes en totstandkoming</h2>
+        <h2>03. Offertes en totstandkoming</h2>
         <p>
           Alle offertes van VIDEJO zijn vrijblijvend en geldig gedurende{" "}
           <strong>30 dagen</strong> na verzending, tenzij anders vermeld. Een
@@ -82,7 +82,7 @@ export const Component = () => (
       </div>
 
       <div className="section" id="art4">
-        <h2>04 — Uitvoering van de opdracht</h2>
+        <h2>04. Uitvoering van de opdracht</h2>
         <p>
           VIDEJO verbindt zich ertoe de opdracht uit te voeren met de nodige zorg
           en vakmanschap, conform de afspraken vastgelegd in de offerte of
@@ -96,7 +96,7 @@ export const Component = () => (
       </div>
 
       <div className="section" id="art5">
-        <h2>05 — Verplichtingen opdrachtgever</h2>
+        <h2>05. Verplichtingen opdrachtgever</h2>
         <p>
           De opdrachtgever staat in voor het tijdig aanleveren van alle benodigde
           informatie, materialen en toegangen die noodzakelijk zijn voor de
@@ -107,7 +107,7 @@ export const Component = () => (
       </div>
 
       <div className="section" id="art6">
-        <h2>06 — Betalingsvoorwaarden</h2>
+        <h2>06. Betalingsvoorwaarden</h2>
         <p>
           Facturen dienen betaald te worden binnen{" "}
           <strong>14 kalenderdagen</strong> na factuurdatum, tenzij anders
@@ -134,7 +134,7 @@ export const Component = () => (
       </div>
 
       <div className="section" id="art7">
-        <h2>07 — Annulering en wijzigingen</h2>
+        <h2>07. Annulering en wijzigingen</h2>
         <p>Bij annulering door de opdrachtgever zijn de volgende kosten verschuldigd:</p>
         <ul>
           <li><strong>Meer dan 14 dagen voor opnamedatum:</strong> 25% van de totale projectwaarde</li>
@@ -149,7 +149,7 @@ export const Component = () => (
       </div>
 
       <div className="section" id="art8">
-        <h2>08 — Intellectuele eigendom</h2>
+        <h2>08. Intellectuele eigendom</h2>
         <p>
           Na volledige betaling draagt VIDEJO de gebruiksrechten op het eindproduct
           over aan de opdrachtgever voor het overeengekomen gebruik.
@@ -162,7 +162,7 @@ export const Component = () => (
       </div>
 
       <div className="section" id="art9">
-        <h2>09 — Aansprakelijkheid</h2>
+        <h2>09. Aansprakelijkheid</h2>
         <p>VIDEJO is niet aansprakelijk voor:</p>
         <ul>
           <li>Indirecte schade, gevolgschade of gederfde inkomsten van de opdrachtgever</li>
@@ -176,7 +176,7 @@ export const Component = () => (
       </div>
 
       <div className="section" id="art10">
-        <h2>10 — Vertrouwelijkheid</h2>
+        <h2>10. Vertrouwelijkheid</h2>
         <p>
           Beide partijen verbinden zich ertoe vertrouwelijke informatie die zij in
           het kader van de samenwerking ontvangen, niet aan derden mee te delen
@@ -186,7 +186,7 @@ export const Component = () => (
       </div>
 
       <div className="section" id="art11">
-        <h2>11 — Toepasselijk recht en geschillen</h2>
+        <h2>11. Toepasselijk recht en geschillen</h2>
         <p>
           Op alle overeenkomsten tussen VIDEJO en de opdrachtgever is het{" "}
           <strong>Belgisch recht</strong> van toepassing. Bij geschillen zijn
@@ -202,7 +202,7 @@ export const Component = () => (
 
       <div className="footer-note">
         <span>© 2026 VIDEJO. Alle rechten voorbehouden.</span>
-        <span>BTW BE1037894456 — Dilbeek, België — Belgisch recht</span>
+        <span>BTW BE1037894456 · Dilbeek, België · Belgisch recht</span>
       </div>
     </div>
   </>

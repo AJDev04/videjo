@@ -51,8 +51,21 @@ In de frontend: `VITE_API_URL=http://localhost:8787` en `npm run dev`.
 | POST    | `/projects`       | ✓    | project toevoegen             |
 | PUT     | `/projects/:slug` | ✓    | project bewerken              |
 | DELETE  | `/projects/:slug` | ✓    | project verwijderen           |
+| GET/HEAD | `/media/<key>`   | –    | video-origineel uit R2 (met Range) |
+| POST    | `/media/uploads`  | ✓    | `{filename, contentType}` → `{key, uploadId, partSize}` |
+| PUT     | `/media/uploads/part?key=&uploadId=&part=N` | ✓ | één stuk (bytes) → `{partNumber, etag}` |
+| POST    | `/media/uploads/complete` | ✓ | `{key, uploadId, parts}` → `{key, url}` |
+| POST    | `/media/uploads/abort` | ✓ | upload afbreken |
 
 Auth = `Authorization: Bearer <token>` (token uit `/login`, 7 dagen geldig).
+
+## Video-originelen (R2)
+
+De R2-bucket `videjo-media` (locatie West-Europa, binding `MEDIA`) bewaart de
+webexports van de projectvideo's. `/admin` uploadt ze in stukken van 25 MB via
+de endpoints hierboven; de site speelt ze af via `/media/<key>`. Objectnamen zijn
+uniek (`videos/<jaar-maand>-<random>-<naam>.mp4`), dus ze worden een jaar
+gecachet. Er is geen publieke r2.dev-toegang nodig.
 
 ## Projectmodel
 
@@ -62,7 +75,8 @@ interface AdminProject {
   order: number;                                  // volgorde in de grid
   logo: string;                                   // data-URL (geüpload) of pad
   name: { nl: string; fr: string; en: string };  // titel per taal
-  videos: string[];                               // YouTube/Vimeo/mp4-URL's
+  videos: string[];                               // Stream/YouTube/Vimeo/mp4-URL's
+  originals: string[];                            // per video: R2-origineel of ""
   info: { nl: string; fr: string; en: string };   // projectinfo per taal
 }
 ```

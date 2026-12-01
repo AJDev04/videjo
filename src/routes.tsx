@@ -16,17 +16,32 @@ export const routes: RouteRecord[] = [
           { index: true, lazy: () => import("./pages/Home") },
           { path: "expertise", lazy: () => import("./pages/Expertise") },
           { path: "projecten", lazy: () => import("./pages/Projecten") },
-          // Oude categorie-detailpagina's (niet meer gelinkt; vervangen door de klant-pagina's hierboven)
-          { path: "projecten/auto-shots", lazy: () => import("./pages/projecten/AutoShots") },
-          { path: "projecten/cinematic-shots", lazy: () => import("./pages/projecten/CinematicShots") },
-          { path: "projecten/drone-shots", lazy: () => import("./pages/projecten/DroneShots") },
-          { path: "projecten/fotografie", lazy: () => import("./pages/projecten/Fotografie") },
-          { path: "projecten/motion-graphics", lazy: () => import("./pages/projecten/MotionGraphics") },
+          // De oude categorie-detailpagina's (auto-shots, cinematic-shots, …) zijn
+          // verwijderd: ze waren nergens meer gelinkt, wezen naar een videobestand
+          // dat niet bestaat, en werden wél voor-gerenderd en geïndexeerd. De oude
+          // URL's leiden nu met een 301 naar de bijhorende expertise-tab
+          // (zie public/_redirects en public/.htaccess).
           { path: "about", lazy: () => import("./pages/About") },
           { path: "contact", lazy: () => import("./pages/Contact") },
-          // Individuele projectpagina (per klant) — dynamisch, data uit de API.
+          // Individuele projectpagina (per klant) — data uit de API. Elk project
+          // dat bij de build bestaat wordt vooraf gerenderd (getStaticPaths),
+          // zodat zoekmachines de echte inhoud zien. Projecten die later via
+          // /admin bijkomen werken meteen (client-side), en krijgen hun eigen
+          // statische pagina bij de volgende build.
           // Statische paden hierboven hebben voorrang (react-router-ranking).
-          { path: "projecten/:slug", lazy: () => import("./pages/ProjectDetail") },
+          {
+            path: "projecten/:slug",
+            lazy: () => import("./pages/ProjectDetail"),
+            getStaticPaths: async () => {
+              const { fetchProjectsForBuild } = await import("./lib/projectData");
+              return (await fetchProjectsForBuild()).map((p) => `/projecten/${p.slug}`);
+            },
+          },
+          // Echte 404-pagina (wordt als 404.html gebouwd; .htaccess serveert ze
+          // met status 404). Zo indexeert Google geen willekeurige URL's als
+          // kopie van de homepage.
+          { path: "404", lazy: () => import("./pages/NotFound") },
+          { path: "*", lazy: () => import("./pages/NotFound") },
         ],
       },
       // Standalone juridische pagina's (eigen styling, geen master.css/nav/footer)

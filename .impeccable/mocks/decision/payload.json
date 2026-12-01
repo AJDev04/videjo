@@ -1,0 +1,46 @@
+{
+  "title": "Contact page: choose the layout",
+  "question": "Same VIDEJO look (navy, cream, yellow, Proxima Wide, discipline colours). Each layout keeps the form in the first screen and has a spot for your on-set photo/video of you two. Pick one, steer it, or re-roll.",
+  "options": [
+    {
+      "id": "viewfinder",
+      "kind": "assigned",
+      "label": "Through the viewfinder",
+      "kicker": "THE ROLL",
+      "lineage": "camera viewfinder framing",
+      "thesis": "You see the two people behind the camera, framed like a live shot, right next to the form.",
+      "palette": ["#26225e", "#faf8ce", "#ffe066", "#df653a"],
+      "materials": ["cream ground", "navy rounded frame", "viewfinder corner brackets + REC"],
+      "viewport": "Short navy band with the CONTACT tab; left: big on-set photo/video in a viewfinder frame (corner brackets, REC dot, running timecode); right: tagline, form with Film/Drones/Editing/Photo chips; direct lines under the frame.",
+      "risk": "Viewfinder chrome turns into costume if it carries more than brackets, REC and a timecode.",
+      "html": ".impeccable/mocks/decision/viewfinder.html"
+    },
+    {
+      "id": "credits",
+      "kind": "dealt",
+      "label": "The end credits",
+      "lineage": "film closing credits",
+      "thesis": "The page reads like a film's closing credits, and the form is the credit still to be filled in: yours.",
+      "palette": ["#26225e", "#faf8ce", "#ffe066", "#3974b7"],
+      "materials": ["navy screen", "centre-gutter credit columns", "letterboxed 21:9 frame"],
+      "viewport": "Navy page; credit lines split on a centre gutter (role right, name left): REGIE, CAMERA, DRONES, MONTAGE: Joren & Alexandre; MAIL / BEL lines; the form uses the same gutter (label right, field left); the on-set video sits letterboxed as the post-credits scene.",
+      "risk": "Centred credits push the form low; it has to start inside the first screen, not after a long roll.",
+      "html": ".impeccable/mocks/decision/credits.html"
+    },
+    {
+      "id": "slate",
+      "kind": "dealt",
+      "label": "Clap the slate",
+      "lineage": "production clapperboard",
+      "thesis": "The form is a production slate; sending it claps the board shut, scene one of your project.",
+      "palette": ["#26225e", "#faf8ce", "#ffe066", "#912b61", "#3e914d"],
+      "materials": ["navy slate board", "clapper stripes in the four discipline colours", "chalk-line fields"],
+      "viewport": "Cream ground; left: huge LET'S TALK, direct lines and the on-set photo; right: the form built as a navy slate with a striped clapper bar (Film/Drones/Editing/Photo colours), fields PRODUCTIE, NAAM, E-MAIL, SCENE (service chips), today's date.",
+      "risk": "A literal prop; it has to stay an easy form, and the clapper must not crowd the fields.",
+      "html": ".impeccable/mocks/decision/slate.html"
+    }
+  ],
+  "reroll": true,
+  "steer": true,
+  "buildPath": { "value": "code", "toggle": false }
+}

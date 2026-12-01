@@ -29,7 +29,7 @@ export default function Footer() {
     <footer className="footer">
       <div className="footer-panel">
         <div className="footer-top">
-          <nav className="footer-cols">
+          <nav className="footer-cols" aria-label={t.footer.navLabel}>
             <div className="footer-col">
               <h3>{t.footer.pages}</h3>
               <ul>
